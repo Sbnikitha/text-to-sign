@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.pyc
+checkpoints/
+outputs/
+data/sign_clips/
+Dataset/How2sign/val_rgb_front/
+Dataset/How2sign/Frontal view/

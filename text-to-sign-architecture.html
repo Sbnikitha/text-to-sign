@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Text-to-sign architecture</title>
+  <style>
+    body { font-family: Georgia, "Times New Roman", serif; color: #1a1a1a; max-width: 820px; margin: 40px auto; padding: 0 24px 64px; line-height: 1.45; }
+    h1 { font-size: 28px; margin-bottom: 8px; }
+    h2 { font-size: 20px; margin-top: 32px; border-top: 1px solid #ccc; padding-top: 18px; }
+    h3 { font-size: 16px; margin-bottom: 6px; }
+    p, li { font-size: 16px; }
+    .note { color: #444; font-size: 14px; }
+    table { border-collapse: collapse; width: 100%; margin: 12px 0 18px; font-size: 15px; }
+    th, td { border: 1px solid #bbb; padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: #f3f3f3; }
+    .flow { display: flex; flex-direction: column; align-items: center; gap: 0; margin: 18px 0; }
+    .box { border: 1px solid #333; padding: 8px 14px; width: 280px; text-align: center; background: #fff; }
+    .box strong { display: block; }
+    .box span { font-size: 13px; color: #333; }
+    .arrow { height: 22px; }
+    .side { font-size: 14px; color: #333; margin: 4px 0 8px; }
+  </style>
+</head>
+<body>
+  <h1>Text-to-sign architecture</h1>
+  <p>Four models turn an English sentence into a sign video. The main path is every sentence. Fingerspelling is used only when a word has no ASL sign.</p>
+  <p class="note">Sentence counts are the How2Sign green-screen split, Duarte et al., CVPR 2021. Total 35,191 sentences, 79.12 hours. The validation file on this computer has 1,741 sentence rows and 1,739 frontal videos.</p>
+
+  <h2>How2Sign sentences</h2>
+  <table>
+    <tr><th>Split</th><th>Sentences</th><th>Hours</th><th>Role</th></tr>
+    <tr><td>Train</td><td>31,128</td><td>69.62</td><td>Practice. The models learn from these.</td></tr>
+    <tr><td>Validation</td><td>1,741</td><td>3.91</td><td>Exam. Already downloaded. The models are scored here and do not learn.</td></tr>
+    <tr><td>Test</td><td>2,322</td><td>5.59</td><td>Final exam. Not used for training.</td></tr>
+  </table>
+  <p class="note">One clip is about 5.4 seconds, about 162 frames, and about 17 English words.</p>
+
+  <h2>Flow from text to video</h2>
+  <div class="flow">
+    <div class="box"><strong>English sentence</strong><span>Any text you type</span></div>
+    <div class="arrow">↓</div>
+    <div class="box"><strong>1. Gloss Transformer</strong><span>6 layers, hidden size 512</span></div>
+    <div class="arrow">↓</div>
+    <div class="box"><strong>ASL gloss</strong><span>Example: MEETING EASY</span></div>
+    <p class="side">If a word has no sign, it also goes to model 2, then into model 3.</p>
+    <div class="box"><strong>2. Fingerspelling</strong><span>One hand pose per letter</span></div>
+    <div class="arrow">↓</div>
+    <div class="box"><strong>3. Pose Transformer</strong><span>Body, both hands, and face</span></div>
+    <div class="arrow">↓</div>
+    <div class="box"><strong>Motion points</strong><span>137 points every frame</span></div>
+    <div class="arrow">↓</div>
+    <div class="box"><strong>4. Avatar</strong><span>Draws the signer</span></div>
+    <div class="arrow">↓</div>
+    <div class="box"><strong>Sign video</strong><span>The mp4 you watch</span></div>
+  </div>
+  <p>Example: “The meeting is easy.” Model 1 writes MEETING EASY. Model 3 makes the motion. Model 4 plays the video. Model 2 stays unused unless a word must be spelled.</p>
+
+  <h2>Model 1. English to ASL gloss</h2>
+  <h3>Architecture</h3>
+  <p>A Transformer with two halves. The encoder reads the English words and builds one vector per word. The decoder writes the gloss one token at a time, looking back at the English vectors. Suggested size: 6 layers, hidden size 512, 8 attention heads. This step learns ASL order, so the output is not a copy of the English words.</p>
+  <table>
+    <tr><th>Phase</th><th>Input</th><th>Output</th></tr>
+    <tr><td>Train</td><td>English sentence and the correct gloss, from the 31,128 training sentences</td><td>A gloss guess. The loss compares it with the correct gloss.</td></tr>
+    <tr><td>Test</td><td>One of the 1,741 validation sentences. The model is not updated.</td><td>A gloss, scored against the held-out gloss.</td></tr>
+    <tr><td>Inference</td><td>Any sentence you type</td><td>Gloss tokens, for example MEETING EASY</td></tr>
+  </table>
+  <p>Dataset: How2Sign. The file on this computer is the English sentence for each clip. A true gloss line is a separate annotation.</p>
+
+  <h2>Model 2. Fingerspelling</h2>
+  <h3>Architecture</h3>
+  <p>A small pose decoder. It reads one letter and outputs one hand pose, then repeats for the next letter. The inventory is 26 letters and the digits 0 through 9.</p>
+  <table>
+    <tr><th>Dataset</th><th>What is counted</th><th>Number</th></tr>
+    <tr><td>ChicagoFSWild</td><td>Fingerspelled words</td><td>about 7,300</td></tr>
+    <tr><td>ASL alphabet</td><td>Letters</td><td>26</td></tr>
+    <tr><td>Numbers</td><td>Digits</td><td>10</td></tr>
+  </table>
+  <table>
+    <tr><th>Phase</th><th>Input</th><th>Output</th></tr>
+    <tr><td>Train</td><td>A letter or a fingerspelled word, plus the recorded hand</td><td>A hand pose for that letter</td></tr>
+    <tr><td>Test</td><td>Held-out spelled words</td><td>Hand poses, scored against the real hand</td></tr>
+    <tr><td>Inference</td><td>A name or a word with no sign</td><td>Letter poses in order</td></tr>
+  </table>
+
+  <h2>Model 3. Gloss to motion</h2>
+  <h3>Architecture</h3>
+  <p>A Progressive Transformer (Saunders, Camgöz, and Bowden, ECCV 2020). A counter tells the decoder to keep emitting the next frame. Each frame is a skeleton.</p>
+  <table>
+    <tr><th>Points</th><th>Count</th></tr>
+    <tr><td>Body</td><td>25</td></tr>
+    <tr><td>Face</td><td>70</td></tr>
+    <tr><td>Left hand</td><td>21</td></tr>
+    <tr><td>Right hand</td><td>21</td></tr>
+    <tr><td>Total per frame</td><td>137</td></tr>
+  </table>
+  <p>Training uses the 31,128 How2Sign training sentences and the skeletons from those videos. The 1,741 validation sentences are the exam.</p>
+  <table>
+    <tr><th>Phase</th><th>Input</th><th>Output</th></tr>
+    <tr><td>Train</td><td>Gloss, or the English sentence, plus the real signer’s 137 points</td><td>Predicted points for every frame</td></tr>
+    <tr><td>Test</td><td>A validation sentence</td><td>Predicted points, compared with the real validation signer</td></tr>
+    <tr><td>Inference</td><td>MEETING EASY, or a fingerspelled name</td><td>A motion sequence. No video is copied from disk.</td></tr>
+  </table>
+
+  <h2>Model 4. Motion to video</h2>
+  <h3>Architecture</h3>
+  <p>The first version is an avatar: a drawing program that connects the 137 points. It has no weights and needs no extra sentences. A later photoreal model would train on the same 31,128 clips, using the skeleton and the real frames together, and would be tested on the 1,741 validation clips.</p>
+  <table>
+    <tr><th>Phase</th><th>Input</th><th>Output</th></tr>
+    <tr><td>Train</td><td>Avatar: nothing to train. Photoreal model: pose plus real frames from 31,128 clips</td><td>A drawn frame, for the photoreal model only</td></tr>
+    <tr><td>Test</td><td>Validation poses</td><td>A video, compared with the real validation clip</td></tr>
+    <tr><td>Inference</td><td>The motion from model 3</td><td>The mp4 of the signer</td></tr>
+  </table>
+
+  <h2>Extra dictionaries, counted in signs</h2>
+  <p>These teach one sign at a time, such as food, family, or a feeling. They do not replace the 31,128 sentence clips.</p>
+  <table>
+    <tr><th>Dataset</th><th>Signs</th><th>Clips</th></tr>
+    <tr><td>WLASL2000</td><td>2,000</td><td>21,083</td></tr>
+    <tr><td>ASL Citizen</td><td>about 2,700</td><td>about 83,000</td></tr>
+  </table>
+
+  <h2>What is running on this computer today</h2>
+  <p>generate_sign.py encodes a sentence as word weights and picks the nearest of the 1,739 downloaded validation videos. That is a lookup, not models 1 through 4. The sample file is outputs/how2sign_generated.mp4. The practice set for the four models is still the 31,128-sentence How2Sign training split, plus keypoints.</p>
+  <p class="note">Dataset paper: Duarte et al., “How2Sign: A Large-scale Multimodal Dataset for Continuous American Sign Language,” CVPR 2021. Motion paper: Saunders, Camgöz, and Bowden, “Progressive Transformers for End-to-End Sign Language Production,” ECCV 2020.</p>
+</body>
+</html>

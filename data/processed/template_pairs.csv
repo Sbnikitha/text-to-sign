@@ -1,0 +1,321 @@
+text,gloss,template
+Where is the library?,LIBRARY WHERE,where_place
+Where is the bathroom?,BATHROOM WHERE,where_place
+Where is the classroom?,CLASSROOM WHERE,where_place
+Where is the office?,OFFICE WHERE,where_place
+Where is the cafeteria?,CAFETERIA WHERE,where_place
+Where is the gym?,GYM WHERE,where_place
+Where is the lab?,LAB WHERE,where_place
+Where is the dorm?,DORM WHERE,where_place
+Where is the bookstore?,BOOKSTORE WHERE,where_place
+Where is the clinic?,CLINIC WHERE,where_place
+Where is the parking?,PARKING WHERE,where_place
+Where is the elevator?,ELEVATOR WHERE,where_place
+Where is the auditorium?,AUDITORIUM WHERE,where_place
+Where is the hallway?,HALLWAY WHERE,where_place
+Where is the desk?,DESK WHERE,where_place
+Can you repeat that?,YOU REPEAT PLEASE,repeat
+I need water.,I NEED WATER,need
+I need help.,I NEED HELP,need
+I need paper.,I NEED PAPER,need
+I need pen.,I NEED PEN,need
+I need book.,I NEED BOOK,need
+I need time.,I NEED TIME,need
+I need food.,I NEED FOOD,need
+I need coffee.,I NEED COFFEE,need
+I need rest.,I NEED REST,need
+I need directions.,I NEED DIRECTIONS,need
+I need charger.,I NEED CHARGER,need
+I need key.,I NEED KEY,need
+I need laptop.,I NEED LAPTOP,need
+I need notebook.,I NEED NOTEBOOK,need
+I need chair.,I NEED CHAIR,need
+I need bag.,I NEED BAG,need
+I need phone.,I NEED PHONE,need
+I need password.,I NEED PASSWORD,need
+I need receipt.,I NEED RECEIPT,need
+I need map.,I NEED MAP,need
+I need ticket.,I NEED TICKET,need
+I need form.,I NEED FORM,need
+I need id.,I NEED ID,need
+I need jacket.,I NEED JACKET,need
+I need umbrella.,I NEED UMBRELLA,need
+I need medicine.,I NEED MEDICINE,need
+I need towel.,I NEED TOWEL,need
+I need soap.,I NEED SOAP,need
+I need snack.,I NEED SNACK,need
+I need drink.,I NEED DRINK,need
+I need marker.,I NEED MARKER,need
+I need eraser.,I NEED ERASER,need
+The assignment is due Monday.,ASSIGNMENT MONDAY DUE,due
+The assignment is due Tuesday.,ASSIGNMENT TUESDAY DUE,due
+The assignment is due Wednesday.,ASSIGNMENT WEDNESDAY DUE,due
+The assignment is due Thursday.,ASSIGNMENT THURSDAY DUE,due
+The assignment is due Friday.,ASSIGNMENT FRIDAY DUE,due
+The assignment is due Saturday.,ASSIGNMENT SATURDAY DUE,due
+The assignment is due Sunday.,ASSIGNMENT SUNDAY DUE,due
+The homework is due Monday.,HOMEWORK MONDAY DUE,due
+The homework is due Tuesday.,HOMEWORK TUESDAY DUE,due
+The homework is due Wednesday.,HOMEWORK WEDNESDAY DUE,due
+The homework is due Thursday.,HOMEWORK THURSDAY DUE,due
+The homework is due Friday.,HOMEWORK FRIDAY DUE,due
+The homework is due Saturday.,HOMEWORK SATURDAY DUE,due
+The homework is due Sunday.,HOMEWORK SUNDAY DUE,due
+The paper is due Monday.,PAPER MONDAY DUE,due
+The paper is due Tuesday.,PAPER TUESDAY DUE,due
+The paper is due Wednesday.,PAPER WEDNESDAY DUE,due
+The paper is due Thursday.,PAPER THURSDAY DUE,due
+The paper is due Friday.,PAPER FRIDAY DUE,due
+The paper is due Saturday.,PAPER SATURDAY DUE,due
+The paper is due Sunday.,PAPER SUNDAY DUE,due
+The project is due Monday.,PROJECT MONDAY DUE,due
+The project is due Tuesday.,PROJECT TUESDAY DUE,due
+The project is due Wednesday.,PROJECT WEDNESDAY DUE,due
+The project is due Thursday.,PROJECT THURSDAY DUE,due
+The project is due Friday.,PROJECT FRIDAY DUE,due
+The project is due Saturday.,PROJECT SATURDAY DUE,due
+The project is due Sunday.,PROJECT SUNDAY DUE,due
+The quiz is due Monday.,QUIZ MONDAY DUE,due
+The quiz is due Tuesday.,QUIZ TUESDAY DUE,due
+The quiz is due Wednesday.,QUIZ WEDNESDAY DUE,due
+The quiz is due Thursday.,QUIZ THURSDAY DUE,due
+The quiz is due Friday.,QUIZ FRIDAY DUE,due
+The quiz is due Saturday.,QUIZ SATURDAY DUE,due
+The quiz is due Sunday.,QUIZ SUNDAY DUE,due
+The exam is due Monday.,EXAM MONDAY DUE,due
+The exam is due Tuesday.,EXAM TUESDAY DUE,due
+The exam is due Wednesday.,EXAM WEDNESDAY DUE,due
+The exam is due Thursday.,EXAM THURSDAY DUE,due
+The exam is due Friday.,EXAM FRIDAY DUE,due
+The exam is due Saturday.,EXAM SATURDAY DUE,due
+The exam is due Sunday.,EXAM SUNDAY DUE,due
+The essay is due Monday.,ESSAY MONDAY DUE,due
+The essay is due Tuesday.,ESSAY TUESDAY DUE,due
+The essay is due Wednesday.,ESSAY WEDNESDAY DUE,due
+The essay is due Thursday.,ESSAY THURSDAY DUE,due
+The essay is due Friday.,ESSAY FRIDAY DUE,due
+The essay is due Saturday.,ESSAY SATURDAY DUE,due
+The essay is due Sunday.,ESSAY SUNDAY DUE,due
+The report is due Monday.,REPORT MONDAY DUE,due
+The report is due Tuesday.,REPORT TUESDAY DUE,due
+The report is due Wednesday.,REPORT WEDNESDAY DUE,due
+The report is due Thursday.,REPORT THURSDAY DUE,due
+The report is due Friday.,REPORT FRIDAY DUE,due
+The report is due Saturday.,REPORT SATURDAY DUE,due
+The report is due Sunday.,REPORT SUNDAY DUE,due
+I cannot hear.,I HEAR NOT,cannot
+I cannot see.,I SEE NOT,cannot
+I cannot speak.,I SPEAK NOT,cannot
+I cannot come.,I COME NOT,cannot
+I cannot stay.,I STAY NOT,cannot
+I cannot wait.,I WAIT NOT,cannot
+I cannot find.,I FIND NOT,cannot
+I cannot open.,I OPEN NOT,cannot
+I cannot read.,I READ NOT,cannot
+I cannot write.,I WRITE NOT,cannot
+I cannot sign.,I SIGN NOT,cannot
+I cannot understand.,I UNDERSTAND NOT,cannot
+I cannot attend.,I ATTEND NOT,cannot
+I cannot finish.,I FINISH NOT,cannot
+I cannot start.,I START NOT,cannot
+I cannot remember.,I REMEMBER NOT,cannot
+I cannot forget.,I FORGET NOT,cannot
+I cannot pay.,I PAY NOT,cannot
+I cannot drive.,I DRIVE NOT,cannot
+I cannot walk.,I WALK NOT,cannot
+I cannot talk.,I TALK NOT,cannot
+I cannot listen.,I LISTEN NOT,cannot
+I cannot focus.,I FOCUS NOT,cannot
+I cannot reply.,I REPLY NOT,cannot
+The class is important.,CLASS IMPORTANT,attribute
+The class is required.,CLASS REQUIRED,attribute
+The class is optional.,CLASS OPTIONAL,attribute
+The class is closed.,CLASS CLOSED,attribute
+The class is open.,CLASS OPEN,attribute
+The class is full.,CLASS FULL,attribute
+The class is cancelled.,CLASS CANCELLED,attribute
+The class is moved.,CLASS MOVED,attribute
+The class is online.,CLASS ONLINE,attribute
+The class is recorded.,CLASS RECORDED,attribute
+The class is long.,CLASS LONG,attribute
+The class is short.,CLASS SHORT,attribute
+The class is hard.,CLASS HARD,attribute
+The class is easy.,CLASS EASY,attribute
+The class is new.,CLASS NEW,attribute
+The class is old.,CLASS OLD,attribute
+The meeting is important.,MEETING IMPORTANT,attribute
+The meeting is required.,MEETING REQUIRED,attribute
+The meeting is optional.,MEETING OPTIONAL,attribute
+The meeting is closed.,MEETING CLOSED,attribute
+The meeting is open.,MEETING OPEN,attribute
+The meeting is full.,MEETING FULL,attribute
+The meeting is cancelled.,MEETING CANCELLED,attribute
+The meeting is moved.,MEETING MOVED,attribute
+The meeting is online.,MEETING ONLINE,attribute
+The meeting is recorded.,MEETING RECORDED,attribute
+The meeting is long.,MEETING LONG,attribute
+The meeting is short.,MEETING SHORT,attribute
+The meeting is hard.,MEETING HARD,attribute
+The meeting is easy.,MEETING EASY,attribute
+The meeting is new.,MEETING NEW,attribute
+The meeting is old.,MEETING OLD,attribute
+The test is important.,TEST IMPORTANT,attribute
+The test is required.,TEST REQUIRED,attribute
+The test is optional.,TEST OPTIONAL,attribute
+The test is closed.,TEST CLOSED,attribute
+The test is open.,TEST OPEN,attribute
+The test is full.,TEST FULL,attribute
+The test is cancelled.,TEST CANCELLED,attribute
+The test is moved.,TEST MOVED,attribute
+The test is online.,TEST ONLINE,attribute
+The test is recorded.,TEST RECORDED,attribute
+The test is long.,TEST LONG,attribute
+The test is short.,TEST SHORT,attribute
+The test is hard.,TEST HARD,attribute
+The test is easy.,TEST EASY,attribute
+The test is new.,TEST NEW,attribute
+The test is old.,TEST OLD,attribute
+The lecture is important.,LECTURE IMPORTANT,attribute
+The lecture is required.,LECTURE REQUIRED,attribute
+The lecture is optional.,LECTURE OPTIONAL,attribute
+The lecture is closed.,LECTURE CLOSED,attribute
+The lecture is open.,LECTURE OPEN,attribute
+The lecture is full.,LECTURE FULL,attribute
+The lecture is cancelled.,LECTURE CANCELLED,attribute
+The lecture is moved.,LECTURE MOVED,attribute
+The lecture is online.,LECTURE ONLINE,attribute
+The lecture is recorded.,LECTURE RECORDED,attribute
+The lecture is long.,LECTURE LONG,attribute
+The lecture is short.,LECTURE SHORT,attribute
+The lecture is hard.,LECTURE HARD,attribute
+The lecture is easy.,LECTURE EASY,attribute
+The lecture is new.,LECTURE NEW,attribute
+The lecture is old.,LECTURE OLD,attribute
+The course is important.,COURSE IMPORTANT,attribute
+The course is required.,COURSE REQUIRED,attribute
+The course is optional.,COURSE OPTIONAL,attribute
+The course is closed.,COURSE CLOSED,attribute
+The course is open.,COURSE OPEN,attribute
+The course is full.,COURSE FULL,attribute
+The course is cancelled.,COURSE CANCELLED,attribute
+The course is moved.,COURSE MOVED,attribute
+The course is online.,COURSE ONLINE,attribute
+The course is recorded.,COURSE RECORDED,attribute
+The course is long.,COURSE LONG,attribute
+The course is short.,COURSE SHORT,attribute
+The course is hard.,COURSE HARD,attribute
+The course is easy.,COURSE EASY,attribute
+The course is new.,COURSE NEW,attribute
+The course is old.,COURSE OLD,attribute
+The workshop is important.,WORKSHOP IMPORTANT,attribute
+The workshop is required.,WORKSHOP REQUIRED,attribute
+The workshop is optional.,WORKSHOP OPTIONAL,attribute
+The workshop is closed.,WORKSHOP CLOSED,attribute
+The workshop is open.,WORKSHOP OPEN,attribute
+The workshop is full.,WORKSHOP FULL,attribute
+The workshop is cancelled.,WORKSHOP CANCELLED,attribute
+The workshop is moved.,WORKSHOP MOVED,attribute
+The workshop is online.,WORKSHOP ONLINE,attribute
+The workshop is recorded.,WORKSHOP RECORDED,attribute
+The workshop is long.,WORKSHOP LONG,attribute
+The workshop is short.,WORKSHOP SHORT,attribute
+The workshop is hard.,WORKSHOP HARD,attribute
+The workshop is easy.,WORKSHOP EASY,attribute
+The workshop is new.,WORKSHOP NEW,attribute
+The workshop is old.,WORKSHOP OLD,attribute
+The seminar is important.,SEMINAR IMPORTANT,attribute
+The seminar is required.,SEMINAR REQUIRED,attribute
+The seminar is optional.,SEMINAR OPTIONAL,attribute
+The seminar is closed.,SEMINAR CLOSED,attribute
+The seminar is open.,SEMINAR OPEN,attribute
+The seminar is full.,SEMINAR FULL,attribute
+The seminar is cancelled.,SEMINAR CANCELLED,attribute
+The seminar is moved.,SEMINAR MOVED,attribute
+The seminar is online.,SEMINAR ONLINE,attribute
+The seminar is recorded.,SEMINAR RECORDED,attribute
+The seminar is long.,SEMINAR LONG,attribute
+The seminar is short.,SEMINAR SHORT,attribute
+The seminar is hard.,SEMINAR HARD,attribute
+The seminar is easy.,SEMINAR EASY,attribute
+The seminar is new.,SEMINAR NEW,attribute
+The seminar is old.,SEMINAR OLD,attribute
+The tutorial is important.,TUTORIAL IMPORTANT,attribute
+The tutorial is required.,TUTORIAL REQUIRED,attribute
+The tutorial is optional.,TUTORIAL OPTIONAL,attribute
+The tutorial is closed.,TUTORIAL CLOSED,attribute
+The tutorial is open.,TUTORIAL OPEN,attribute
+The tutorial is full.,TUTORIAL FULL,attribute
+The tutorial is cancelled.,TUTORIAL CANCELLED,attribute
+The tutorial is moved.,TUTORIAL MOVED,attribute
+The tutorial is online.,TUTORIAL ONLINE,attribute
+The tutorial is recorded.,TUTORIAL RECORDED,attribute
+The tutorial is long.,TUTORIAL LONG,attribute
+The tutorial is short.,TUTORIAL SHORT,attribute
+The tutorial is hard.,TUTORIAL HARD,attribute
+The tutorial is easy.,TUTORIAL EASY,attribute
+The tutorial is new.,TUTORIAL NEW,attribute
+The tutorial is old.,TUTORIAL OLD,attribute
+The lesson is important.,LESSON IMPORTANT,attribute
+The lesson is required.,LESSON REQUIRED,attribute
+The lesson is optional.,LESSON OPTIONAL,attribute
+The lesson is closed.,LESSON CLOSED,attribute
+The lesson is open.,LESSON OPEN,attribute
+The lesson is full.,LESSON FULL,attribute
+The lesson is cancelled.,LESSON CANCELLED,attribute
+The lesson is moved.,LESSON MOVED,attribute
+The lesson is online.,LESSON ONLINE,attribute
+The lesson is recorded.,LESSON RECORDED,attribute
+The lesson is long.,LESSON LONG,attribute
+The lesson is short.,LESSON SHORT,attribute
+The lesson is hard.,LESSON HARD,attribute
+The lesson is easy.,LESSON EASY,attribute
+The lesson is new.,LESSON NEW,attribute
+The lesson is old.,LESSON OLD,attribute
+The session is important.,SESSION IMPORTANT,attribute
+The session is required.,SESSION REQUIRED,attribute
+The session is optional.,SESSION OPTIONAL,attribute
+The session is closed.,SESSION CLOSED,attribute
+The session is open.,SESSION OPEN,attribute
+The session is full.,SESSION FULL,attribute
+The session is cancelled.,SESSION CANCELLED,attribute
+The session is moved.,SESSION MOVED,attribute
+The session is online.,SESSION ONLINE,attribute
+The session is recorded.,SESSION RECORDED,attribute
+The session is long.,SESSION LONG,attribute
+The session is short.,SESSION SHORT,attribute
+The session is hard.,SESSION HARD,attribute
+The session is easy.,SESSION EASY,attribute
+The session is new.,SESSION NEW,attribute
+The session is old.,SESSION OLD,attribute
+The presentation is important.,PRESENTATION IMPORTANT,attribute
+The presentation is required.,PRESENTATION REQUIRED,attribute
+The presentation is optional.,PRESENTATION OPTIONAL,attribute
+The presentation is closed.,PRESENTATION CLOSED,attribute
+The presentation is open.,PRESENTATION OPEN,attribute
+The presentation is full.,PRESENTATION FULL,attribute
+The presentation is cancelled.,PRESENTATION CANCELLED,attribute
+The presentation is moved.,PRESENTATION MOVED,attribute
+The presentation is online.,PRESENTATION ONLINE,attribute
+The presentation is recorded.,PRESENTATION RECORDED,attribute
+The presentation is long.,PRESENTATION LONG,attribute
+The presentation is short.,PRESENTATION SHORT,attribute
+The presentation is hard.,PRESENTATION HARD,attribute
+The presentation is easy.,PRESENTATION EASY,attribute
+The presentation is new.,PRESENTATION NEW,attribute
+The presentation is old.,PRESENTATION OLD,attribute
+The review is important.,REVIEW IMPORTANT,attribute
+The review is required.,REVIEW REQUIRED,attribute
+The review is optional.,REVIEW OPTIONAL,attribute
+The review is closed.,REVIEW CLOSED,attribute
+The review is open.,REVIEW OPEN,attribute
+The review is full.,REVIEW FULL,attribute
+The review is cancelled.,REVIEW CANCELLED,attribute
+The review is moved.,REVIEW MOVED,attribute
+The review is online.,REVIEW ONLINE,attribute
+The review is recorded.,REVIEW RECORDED,attribute
+The review is long.,REVIEW LONG,attribute
+The review is short.,REVIEW SHORT,attribute
+The review is hard.,REVIEW HARD,attribute
+The review is easy.,REVIEW EASY,attribute
+The review is new.,REVIEW NEW,attribute
+The review is old.,REVIEW OLD,attribute
