@@ -6,3 +6,10 @@ outputs/
 data/sign_clips/
 Dataset/How2sign/val_rgb_front/
 Dataset/How2sign/Frontal view/
+Dataset/How2sign/_downloads/
+Dataset/How2sign/train_2D_keypoints/
+Dataset/How2sign/val_2D_keypoints/
+Dataset/How2sign/test_2D_keypoints/
+Dataset/How2sign/packed/
+*.tar.gz
+*.npy

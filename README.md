@@ -1,9 +1,31 @@
 # text to sign
 
-Writeup and code for turning an English sentence into a sign video.
+English sentence -> gloss (optional) -> Progressive Transformer pose -> skeleton avatar video.
 
-Open `text-to-sign-architecture.html` in a browser. That file is the plan: a gloss model, fingerspelling, a pose model, then an avatar. How2Sign counts in there are 31,128 train, 1,741 validation, and 2,322 test.
+**Complete implementation and detailed architecture:** [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
-What I can run today is smaller than that plan. `generate_sign.py` finds the closest How2Sign validation sentence and copies that signer clip. `text_to_sign.py` only covers a fixed set of sentence patterns. The notebook trains the English-to-gloss network.
+Open `text-to-sign-architecture.html` for the four-model plan overview. How2Sign counts: 31,128 train / 1,741 val / 2,322 test.
 
-The validation sentence list is `Dataset/How2sign/how2sign_realigned_val.csv`. The clips and the Python environment stay on my computer.
+## What runs today
+
+| Step | Command |
+| --- | --- |
+| Overnight (download + train + sample) | `python run_overnight.py` |
+| Download CSVs + keypoints | `python scripts/download_how2sign.py --what val` then `--what train` |
+| Pack OpenPose JSON to npy | `python scripts/pack_keypoints.py --split val` |
+| Train gloss Transformer | `python train_gloss.py` |
+| Train pose model | `python train_pose.py --limit-train 100 --epochs 15` |
+| Generate skeleton video | `python generate_pipeline.py "The meeting is easy."` |
+
+Old retrieval baseline (copies a real How2Sign val clip): `python generate_sign.py`
+
+Generated motion is research output, not reviewed ASL. Photoreal RGB synthesis is not in this pass.
+
+## Layout
+
+- `src/progressive_transformer.py` — Model 3 text to 137-point pose
+- `src/gloss_transformer.py` — Model 1 English to gloss
+- `src/fingerspell.py` — Model 2 procedural letters
+- `src/avatar.py` — Model 4 skeleton drawer
+- `src/pipeline.py` — end-to-end glue
+- `Dataset/How2sign/` — CSVs and keypoints (large files stay local)
