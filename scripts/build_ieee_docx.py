@@ -1,4 +1,4 @@
-"""Build IEEE-style Word report (.docx) mirroring Group_2.tex."""
+"""Build IEEE-style Word report (.docx) mirroring Group_5.tex."""
 from docx import Document
 from docx.shared import Pt, Inches
 from docx.enum.text import WD_ALIGN_PARAGRAPH
@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SUB = ROOT / "submission"
 FIG = SUB / "figures"
-OUT = SUB / "Group 2.docx"
+OUT = SUB / "Group 5.docx"
 
 doc = Document()
 for s in doc.sections:
@@ -22,7 +22,7 @@ r = t.add_run("LipSign: Locked-Keypoint English-to-ASL Production\nwith Mobilint
 r.bold = True; r.font.size = Pt(16)
 
 a = doc.add_paragraph(); a.alignment = WD_ALIGN_PARAGRAPH.CENTER
-a.add_run("Student Name One, Student Name Two, Student Name Three\nGroup 2, San Jose State University\n[Replace with your names + IDs before submission]").font.size = Pt(10)
+a.add_run("Student Name One, Student Name Two, Student Name Three\nGroup 5, San Jose State University\n[Replace with your names + IDs before submission]").font.size = Pt(10)
 
 doc.add_heading("Abstract", level=1)
 doc.add_paragraph("We present LipSign, a locked-keypoint system that converts English into American Sign Language (ASL) videos via gloss, continuous pose, and three synchronized outputs: skeleton keypoints, animated signer, and photoreal signer. A gloss transformer, a counter-guided Progressive Transformer trained on How2Sign, procedural fingerspelling for out-of-vocabulary (OOV) words, and a Pose-to-RGB UNet are combined so that a single pose tensor (T,137,2) drives all videos with no drift. On 30 test sentences, the animated signer shares the exact keypoints in 30/30 cases and photoreal shares them in 12/12 generated cases; heuristic motion agreement with Lifeprint descriptions is 25 pass, 7 fail, 40 no-heuristic. Pose generation achieves validation MSE 0.00698 (RMSE 0.084 shoulder widths). All neural models are exported to fixed-shape ONNX, compiled with Qubee on Docker to Mobilint MXQ, and evaluated with maccel. For pose-to-RGB, NPU latency is 7.38 ms versus 44.69 ms on Torch CPU and 75.44 ms on ONNX Runtime CPU (~6.1x and ~10.2x speedups). LipSign is a research demo, not certified ASL.")
