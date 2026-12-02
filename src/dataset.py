@@ -1,6 +1,7 @@
 """Vocabularies, splits, and padded batches for the gloss notebook."""
 
 import numpy as np
+import pandas as pd
 import torch
 from torch.utils.data import Dataset
 
@@ -68,13 +69,43 @@ def build_vocabularies(frame):
     return Vocab(source_tokens), Vocab(target_tokens)
 
 
-def split_frame(frame, validation_fraction=0.2, seed=42):
-    """Shuffle once and hold out a validation slice."""
+def split_frame(frame, validation_fraction=0.2, seed=42, stratify_col="template"):
+    """Hold out a validation slice, stratified by template when available."""
     rng = np.random.default_rng(seed)
-    order = rng.permutation(len(frame))
-    cut = int(len(frame) * (1.0 - validation_fraction))
-    train_frame = frame.iloc[order[:cut]].reset_index(drop=True)
-    valid_frame = frame.iloc[order[cut:]].reset_index(drop=True)
+    if stratify_col not in frame.columns:
+        order = rng.permutation(len(frame))
+        cut = int(len(frame) * (1.0 - validation_fraction))
+        train_frame = frame.iloc[order[:cut]].reset_index(drop=True)
+        valid_frame = frame.iloc[order[cut:]].reset_index(drop=True)
+        return train_frame, valid_frame
+
+    train_parts = []
+    valid_parts = []
+    for _, group in frame.groupby(stratify_col, sort=False):
+        order = rng.permutation(len(group))
+        shuffled = group.iloc[order]
+        if len(shuffled) == 1:
+            train_parts.append(shuffled)
+            continue
+        n_valid = max(1, int(round(len(shuffled) * validation_fraction)))
+        n_valid = min(n_valid, len(shuffled) - 1)
+        valid_parts.append(shuffled.iloc[:n_valid])
+        train_parts.append(shuffled.iloc[n_valid:])
+
+    train_frame = (
+        pd.concat(train_parts, ignore_index=True)
+        .sample(frac=1.0, random_state=seed)
+        .reset_index(drop=True)
+        if train_parts
+        else frame.iloc[0:0]
+    )
+    valid_frame = (
+        pd.concat(valid_parts, ignore_index=True)
+        .sample(frac=1.0, random_state=seed)
+        .reset_index(drop=True)
+        if valid_parts
+        else frame.iloc[0:0]
+    )
     return train_frame, valid_frame
 
 

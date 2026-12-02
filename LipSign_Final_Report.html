@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/>
+<title>LipSign — Final Project Report</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm 18mm 16mm; }
+  body { font-family: "Segoe UI", Arial, Helvetica, sans-serif; color:#1a1a1a; max-width:900px; margin:0 auto; padding:32px 28px; line-height:1.55; font-size:14.5px; background:#fff; }
+  h1 { font-size:28px; margin:0 0 8px; }
+  h2 { font-size:20px; margin:28px 0 10px; border-bottom:2px solid #0f766e; padding-bottom:4px; color:#0f766e; }
+  h3 { font-size:16px; margin:20px 0 8px; color:#134e4a; }
+  h4 { font-size:14.5px; margin:14px 0 6px; }
+  table { border-collapse:collapse; width:100%; margin:10px 0 16px; font-size:13.5px; }
+  th,td { border:1px solid #cbd5e1; padding:6px 8px; text-align:left; }
+  th { background:#0f766e; color:#fff; }
+  tr:nth-child(even) td { background:#f8fafc; }
+  code { background:#f1f5f9; padding:2px 5px; border-radius:4px; font-family:Consolas,monospace; font-size:13px; }
+  pre { background:#0f172a; color:#e2e8f0; padding:14px; border-radius:8px; overflow:auto; font-size:12.5px; line-height:1.45; }
+  pre code { background:transparent; color:inherit; padding:0; }
+  .cover { text-align:center; padding:48px 20px 32px; border:3px solid #0f766e; border-radius:12px; margin-bottom:28px; }
+  .cover h1 { font-size:32px; }
+  .cover p { font-size:16px; color:#475569; }
+  .badge { display:inline-block; background:#0f766e; color:#fff; padding:4px 12px; border-radius:20px; font-size:12px; margin:2px; }
+  .callout { background:#fff7ed; border-left:4px solid #f59e0b; padding:12px 16px; margin:14px 0; border-radius:0 8px 8px 0; }
+  .ok { background:#ecfdf5; border-left:4px solid #10b981; padding:12px 16px; margin:14px 0; border-radius:0 8px 8px 0; }
+  .small { font-size:12.5px; color:#475569; }
+  .toc { background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:16px 22px; }
+  .toc a { color:#0f766e; text-decoration:none; }
+  .pagebreak { page-break-before:always; }
+  a { color:#0f766e; }
+  .footer { margin-top:36px; font-size:12px; color:#64748b; text-align:center; border-top:1px solid #e2e8f0; padding-top:12px; }
+</style></head><body>
+
+<div class="cover">
+  <h1>LipSign</h1>
+  <p><strong>English → American Sign Language (ASL)</strong><br/>
+  Text → Gloss → Keypoints (T,137,2) → Animated Signer → Photoreal Signer</p>
+  <p><span class="badge">Final Project Report</span> <span class="badge">How2Sign</span> <span class="badge">Mobilint NPU</span></p>
+  <p class="small">Pose format (T,137,2) · Gloss Transformer · Progressive Transformer · Pose→RGB UNet<br/>
+  NPU: ONNX → MXQ (Qubee) → maccel · Demo: Gradio flow (5861/7861)</p>
+</div>
+
+<div class="callout"><strong>Honest scope:</strong> Generated motions are research demos from How2Sign-trained models. They are <strong>not Deaf-certified ASL</strong>. Dictionary checks use Lifeprint / HandSpeak / Signing Savvy descriptions as reference only.</div>
+
+<div class="toc"><h3 style="margin-top:0">Contents</h3>
+<ol>
+<li>Domain &amp; Problem</li><li>Baseline, Related Work &amp; Novelty</li><li>Dataset</li><li>Metrics — (T,137,2), DTW, OOV, RGB, NPU</li>
+<li>System Architecture</li><li>Training &amp; Implementation</li><li>Results — Keypoints &amp; ASL (30 sentences)</li>
+<li>Results — NPU Acceleration</li><li>Demo &amp; UI</li><li>Limitations</li><li>Conclusion &amp; Future Work</li>
+<li>Reproducibility — Exact Commands</li><li>References &amp; Appendices</li>
+</ol></div>
+
+<h2>Executive Summary</h2>
+<p>LipSign converts English into signed video through a <strong>locked-keypoint pipeline</strong>:</p>
+<pre><code>English → Gloss → (T,137,2) pose → [keypoints video | animated signer | photoreal signer]</code></pre>
+<p>One pose tensor drives all three outputs — skeleton, animated, photoreal share <strong>exact same motion</strong>.</p>
+<div class="ok"><strong>ASL verification (30 sentences):</strong> Animated = same keypoints <strong>30/30</strong>; Photoreal = same keypoints <strong>12/12</strong>. Heuristic vs Lifeprint: <strong>25 pass / 7 fail / 40 no-heuristic</strong>.<br/>
+<strong>NPU (pose_to_rgb):</strong> Torch CPU <strong>44.69 ms</strong> · ORT CPU <strong>75.44 ms</strong> · Torch GPU <strong>3.96 ms</strong> · <strong>NPU 7.38 ms</strong> → <strong>≈6.1× vs Torch CPU, ≈10.2× vs ORT CPU</strong>.</div>
+<p>Four neural models have fixed-shape ONNX + Lab2-style QUBEE compile + maccel eval. <code>pose_to_rgb</code> is the CNN (Lab2 analogue) and primary NPU proof; transformers are one-step ONNX (host loops tokens/frames).</p>
+
+<h2>1. Domain &amp; Problem</h2>
+<h3>1.1 Why sign production matters</h3>
+<p>ASL is spatial-temporal: handshape, location, movement, and face all encode meaning. Wrong location/movement can change the sign.</p>
+<h3>1.2 Problem</h3>
+<p>Given English, produce readable, motion-correct signed video where gloss matches intent, keypoints follow plausible ASL, animated/photoreal follow <strong>same keypoints</strong> (no drift), and inference accelerates on Mobilint NPU without breaking correctness.</p>
+<table><tr><th>#</th><th>Goal</th><th>How met</th></tr>
+<tr><td>G1</td><td>Readable first</td><td>Skeleton video always generated</td></tr>
+<tr><td>G2</td><td>Realistic second</td><td>Keypoint-locked animated signer</td></tr>
+<tr><td>G3</td><td>Photoreal third</td><td>Pose→RGB UNet + locked signer</td></tr>
+<tr><td>G4</td><td>One pose, three videos</td><td>Single (T,137,2) drives all</td></tr>
+<tr><td>G5</td><td>NPU-ready</td><td>ONNX per model → MXQ → maccel</td></tr>
+<tr><td>G6</td><td>Honest eval</td><td>MSE/RMSE, gloss, ASL heuristic, NPU latency/error</td></tr></table>
+
+<h2>2. Baseline, Related Work &amp; Novelty</h2>
+<table><tr><th>Baseline</th><th>What</th><th>Verdict</th></tr>
+<tr><td>Grammar/lexical rules</td><td>Fixed school grammar → gloss</td><td>Useful for templates; limited coverage</td></tr>
+<tr><td>TF-IDF retrieval (How2Sign val)</td><td>Copies nearest real clip</td><td>Rejected — ignored predicted keypoints</td></tr>
+<tr><td>Skeleton-on-plate / face paste</td><td>Static face paste</td><td>Rejected — ghosting/pink mush</td></tr>
+<tr><td>Progressive Transformers (Saunders et al.)</td><td>Text → pose with counter</td><td><strong>Adopted</strong> as main pose model</td></tr>
+<tr><td>Pose→RGB UNet</td><td>Pose → RGB</td><td>Adopted for photoreal (blur disclosed)</td></tr></table>
+<p><strong>Related work:</strong> How2Sign (Duarte et al., CVPR 2021); Progressive Transformers (Saunders et al., ECCV 2020); Lab2/Lab3 Mobilint flow (course).</p>
+<p><strong>Novelty:</strong> (1) Locked-keypoint triple output with frame-count proof. (2) One-step NPU decomposition for autoregressive transformers. (3) Lab2-matched per-model compile/eval with per-MXQ shape probing.</p>
+
+<h2>3. Dataset</h2>
+<table><tr><th>Split</th><th>Paper</th><th>Packed</th></tr>
+<tr><td>Train</td><td>31,128</td><td>31,047</td></tr><tr><td>Val</td><td>1,741</td><td>1,739</td></tr><tr><td>Test</td><td>2,322</td><td>2,343</td></tr></table>
+<p>Download via <code>scripts/download_how2sign.py</code> + <code>download_train_hf.py</code> (HF <code>aipieces/How2Sign</code>); pack via <code>scripts/pack_keypoints.py</code>. Gloss templates: 320 pairs (256/64, seed 42). Lexical vocab in <code>src/lexical_vocab.py</code> routes known words to signs; names → fingerspelling. No ChicagoFSWild/WLASL training. Full How2Sign not uploaded (links only — see <code>submission/UPLOAD_CHECKLIST.txt</code>).</p>
+
+<h2>4. Metrics — What We Measure and Why</h2>
+<h3>4.1 Pose: (T,137,2)</h3>
+<table><tr><th>Symbol</th><th>Meaning</th></tr>
+<tr><td>T</td><td>Frames</td></tr><tr><td>137</td><td>OpenPose joints per frame</td></tr><tr><td>2</td><td><strong>(x, y) per joint</strong> — confidence dropped</td></tr></table>
+<table><tr><th>Block</th><th>Count</th><th>Field</th></tr>
+<tr><td>Body</td><td>25</td><td><code>pose_keypoints_2d</code></td></tr><tr><td>Face</td><td>70</td><td><code>face_keypoints_2d</code></td></tr><tr><td>Right hand</td><td>21</td><td><code>hand_right_keypoints_2d</code></td></tr><tr><td>Left hand</td><td>21</td><td><code>hand_left_keypoints_2d</code></td></tr><tr><td><strong>Total</strong></td><td><strong>137</strong></td><td></td></tr></table>
+<p><strong>Normalization:</strong> mid-shoulder = mean(RShoulder idx2, LShoulder idx5); scale = shoulder width (≥1); <code>pose=(pose−mid)/width</code> → units = shoulder widths. One <code>.npy</code> per clip: <code>(T,137,2)</code>.</p>
+<h3>4.2 Keypoint metrics</h3>
+<table><tr><th>Metric</th><th>Definition</th></tr>
+<tr><td>MSE</td><td>Mean squared error (normalized x,y), masked</td></tr><tr><td>RMSE</td><td>√MSE ≈ <strong>0.084 shoulder widths</strong> (val MSE 0.00698)</td></tr><tr><td>PCK</td><td>% joints within α×shoulder width of GT</td></tr><tr><td><strong>DTW</strong></td><td><strong>Dynamic Time Warping</strong> — tempo-invariant alignment; correct tool when speeds differ</td></tr></table>
+<div class="callout"><strong>Reviewer Q — (T,137,2)'s 2?</strong> The <code>2</code> is <strong>(x, y)</strong>. &nbsp; <strong>DTW?</strong> Warps sequences in time so faster/slower signing isn't penalized frame-by-frame.</div>
+<h3>4.3 RGB metrics</h3>
+<table><tr><th>Metric</th><th>Definition</th></tr>
+<tr><td>L1 / MAE</td><td>Mean absolute pixel error</td></tr><tr><td>PSNR</td><td>−10·log10(MSE), [0,1], 8-bit rounding, full frame</td></tr></table>
+<h3>4.4 Gloss metrics &amp; OOV</h3>
+<p>Exact-match (template val ~40/64), token accuracy, OOV rate. <strong>OOV = Out-Of-Vocabulary</strong> → fingerspelled letter-by-letter (<code>src/fingerspell.py</code>), never hallucinated gloss. Neural gloss alone is not used for unknowns (overfits templates, e.g. “LAB NEW”).</p>
+<h3>4.5 NPU metrics</h3>
+<table><tr><th>Metric</th><th>Meaning</th><th>Read</th></tr>
+<tr><td>mean_ms</td><td>Avg one inference (ms)</td><td>Lower = faster (headline)</td></tr><tr><td>p50_ms</td><td>Median latency</td><td>Typical case</td></tr><tr><td>p95_ms</td><td>95th percentile</td><td>Worst-ish / jitter</td></tr><tr><td>fps</td><td>1000/mean_ms</td><td>Higher = faster</td></tr><tr><td>max_abs_err_vs_ort</td><td>Max |diff| vs ORT</td><td>Near 0 = matches float</td></tr><tr><td>speedup</td><td>host_ms / npu_ms</td><td>&gt;1 = NPU faster</td></tr></table>
+<table><tr><th>Backend</th><th>Meaning</th></tr>
+<tr><td><code>torch_cpu</code></td><td>PyTorch on <strong>CPU</strong></td></tr><tr><td><code>torch_gpu</code></td><td>PyTorch on <strong>GPU</strong> (RTX 5080)</td></tr><tr><td><code>onnxruntime_cpu</code></td><td><strong>ONNX file on CPU</strong> (ORT)</td></tr><tr><td><code>npu_maccel</code></td><td><strong>.mxq via Qubee, Mobilint NPU (maccel)</strong></td></tr></table>
+<p><strong>Torch CPU vs ONNX CPU:</strong> PyTorch on CPU vs ONNX on CPU — both host baselines; neither is the NPU yet.</p>
+
+<h2>5. System Architecture</h2>
+<pre><code>English → Gloss (opt) → Progressive Transformer → (T,137,2)
+  → skeleton video → animated (locked) → photoreal (Pose→RGB / locked)</code></pre>
+<table><tr><th>#</th><th>Model</th><th>Learned?</th><th>Code</th></tr>
+<tr><td>1</td><td>Gloss Transformer</td><td>Yes (320 tmpl)</td><td><code>src/gloss_transformer.py</code></td></tr>
+<tr><td>2</td><td>Fingerspelling</td><td>No (procedural)</td><td><code>src/fingerspell.py</code></td></tr>
+<tr><td>3</td><td>Progressive Transformer</td><td>Yes (How2Sign)</td><td><code>src/progressive_transformer.py</code></td></tr>
+<tr><td>4</td><td>Avatar</td><td>No (renderer)</td><td><code>src/avatar.py</code></td></tr>
+<tr><td>5</td><td>Pose→RGB UNet</td><td>Yes</td><td><code>src/pose_to_rgb.py</code></td></tr></table>
+<p><strong>Building blocks (<code>src/layers.py</code>):</strong> from-scratch Transformers (no <code>nn.Transformer*</code>). Attention uses finite −1e4 causal mask (not −inf) and avoids <code>nan_to_num</code> for NPU export. <strong>Progressive Transformer:</strong> token+pos+counter embeddings; 3× encoder + 3× decoder; d_model 256, 8 heads, FFN 512; train teacher-forcing, infer autoregressive (default 80 frames). <strong>Photoreal order:</strong> readable skeleton → animated locked signer → Pose→RGB/locked photoreal (blur disclosed). <strong>NPU wrappers:</strong> one-step fixed graphs, no <code>Equal</code>/<code>Erf</code>, fixed int64 position buffers.</p>
+
+<h2>6. Training &amp; Implementation</h2>
+<table><tr><th>Model</th><th>Setting → Result</th></tr>
+<tr><td>Gloss</td><td>256/8/4/512, AdamW 3e-4, 40 ep, batch 32 → <strong>~40/64 exact</strong></td></tr>
+<tr><td>Pose</td><td>CUDA RTX 5080, 31,047 clips, 80 ep, batch 4, lr 1e-4 → <strong>val MSE 0.00698, RMSE 0.084</strong> (train 0.00515)</td></tr></table>
+<p>Repo: <code>src/</code>, <code>scripts/</code>, <code>checkpoints/</code>, <code>npu/onnx/</code>, <code>npu_package/</code>, <code>outputs/asl_verify_30/</code>, <code>submission/</code>.</p>
+
+<h2>7. Results — Keypoints &amp; ASL Verification</h2>
+<div class="ok"><strong>30 sentences:</strong> Animated same keypoints <strong>30/30</strong> · Photoreal <strong>12/12</strong> (first 12) · Heuristic <strong>25/7/40</strong> (pass/fail/no-heuristic) · 495.7s CUDA.<br/>Script: <code>scripts/verify_asl_keypoints_30.py</code> → <code>outputs/asl_verify_30/asl_verify_report.md/.csv/.json</code></div>
+<p>15 school templates + 15 lexical. Examples: <code>LIBRARY WHERE</code>, <code>I NEED WATER</code>, <code>YOU REPEAT PLEASE</code>, <code>HELLO NAME SAM(FS)</code>. Failures: <code>LIBRARY</code> circle small, some <code>I</code> chest-point, <code>SCHOOL</code> clap — gloss right, motion plausible but <strong>not certified ASL</strong>. Photoreal caveat: Pose→RGB call fell back to animated (still same keypoints, not GAN blur) — re-run directly if GAN must be shown.</p>
+<table><tr><th>#</th><th>Sentence</th><th>Gloss</th><th>ASL</th><th>Anim</th><th>Photo</th></tr>
+<tr><td>1</td><td>Where is the library?</td><td><code>LIBRARY WHERE</code></td><td>1/1</td><td>✓</td><td>✓</td></tr>
+<tr><td>4</td><td>I need help.</td><td><code>I NEED HELP</code></td><td>2/1</td><td>✓</td><td>✓</td></tr>
+<tr><td>5</td><td>I need water.</td><td><code>I NEED WATER</code></td><td>1/1</td><td>✓</td><td>✓</td></tr>
+<tr><td>9</td><td>Can you repeat that?</td><td><code>YOU REPEAT PLEASE</code></td><td>1/0</td><td>✓</td><td>✓</td></tr>
+<tr><td>13–30</td><td>(full report)</td><td>—</td><td>—</td><td>✓</td><td>—</td></tr></table>
+
+<h2 class="pagebreak">8. Results — NPU Acceleration</h2>
+<h3>8.1 Lab2 flow</h3>
+<pre><code>Train → ONNX → npu_package (ONNX+200 calib+wheels)
+ → C:\NPU_Projects → Docker QUBEE → .mxq → Windows maccel → CSV</code></pre>
+<p>Docker <code>mobilint/qbcompiler:0.12-cpu-ubuntu22.04</code> · Qubee 0.12 (aries2) · maccel 0.30.1 · <code>inference_scheme="single"</code>, default <code>maccel.Model(path)</code>.</p>
+<h3>8.2 Compile (one by one, inside Docker)</h3>
+<pre><code>pip install /NPU_Projects/qubee-0.12.0.0+aries2-py3-none-any.whl
+pip install numpy
+python /NPU_Projects/compile_mxq.py --model pose_to_rgb
+python /NPU_Projects/compile_mxq.py --model gloss_one_step
+python /NPU_Projects/compile_mxq.py --model pose_encode
+python /NPU_Projects/compile_mxq.py --model pose_one_step</code></pre>
+<h3>8.3 Evaluate (Windows, outside Docker)</h3>
+<pre><code>python -m pip install "C:\NPU_Projects\maccel-0.30.1-cp312-cp312-win_amd64.whl"
+python -m pip install numpy pillow onnxruntime
+python C:\NPU_Projects\evaluate_npu.py --model pose_to_rgb
+python C:\NPU_Projects\evaluate_npu.py --model gloss_one_step
+python C:\NPU_Projects\evaluate_npu.py --model all</code></pre>
+<p><strong>Why one script for all?</strong> It probes <em>each</em> MXQ's own shapes via maccel — one driver, not one layout. Earlier <code>(1,32)</code> failures were ONNX layouts; maccel wants 3D HWC/CHW from the MXQ.</p>
+<h3>8.4 pose_to_rgb (warmup 10 / runs 50)</h3>
+<table><tr><th>backend</th><th>mean_ms</th><th>p50</th><th>p95</th><th>fps</th><th>err</th></tr>
+<tr><td>torch_cpu</td><td>44.686</td><td>43.774</td><td>54.207</td><td>22.4</td><td>8.6e-06</td></tr>
+<tr><td>torch_gpu</td><td>3.957</td><td>4.002</td><td>5.266</td><td>252.7</td><td>0.005</td></tr>
+<tr><td>onnxruntime_cpu</td><td>75.439</td><td>72.518</td><td>124.590</td><td>13.3</td><td>0.0</td></tr>
+<tr><td><strong>npu_maccel</strong></td><td><strong>7.383</strong></td><td><strong>7.282</strong></td><td><strong>7.907</strong></td><td><strong>135.4</strong></td><td>—</td></tr></table>
+<p><strong>NPU ≈6.1× Torch CPU, ≈10.2× ORT CPU.</strong> GPU is faster (≈1.9× vs NPU) — claim is <strong>NPU vs CPU</strong>.</p>
+<h3>8.5 All models (Torch vs ORT, this PC)</h3>
+<table><tr><th>Model</th><th>Torch ms</th><th>ORT ms</th><th>NPU</th><th>Speedup ORT</th></tr>
+<tr><td>pose_to_rgb</td><td>33.92</td><td>42.16</td><td>—</td><td>0.8×</td></tr>
+<tr><td>gloss_one_step</td><td>6.80</td><td>3.62</td><td>—</td><td><strong>1.88×</strong></td></tr>
+<tr><td>pose_encode</td><td>3.36</td><td>2.90</td><td>—</td><td>1.16×</td></tr>
+<tr><td>pose_one_step</td><td>3.50</td><td>1.56</td><td>—</td><td><strong>2.24×</strong></td></tr></table>
+<p>NPU column for these rows must be filled on the Mobilint host after MXQ+maccel (<code>scripts/npu_eval_report.py --runs 50</code>). Deliverables: <code>npu/onnx/</code>, <code>npu_package/</code> (compile/eval/calibration/wheels/zips), <code>npu/reports/</code>, Desktop <code>LipSign_gloss_pose_encode_onestep_MXQ.zip</code>.</p>
+
+<h2>9. Demo &amp; UI</h2>
+<p><strong>Flow UI</strong> (<code>pipeline_flow_app.py</code>, :7861): left steps (click to expand), right only 3 videos (keypoints → animated → photoreal), sequential Run Next, loaders fixed via <code>gr.update()</code>. <strong>Inference UI</strong> (<code>inference_app.py</code>): gloss/frames/OOV/device shown. Sample: <code>python generate_pipeline.py "The meeting is easy."</code></p>
+
+<h2>10. Limitations</h2>
+<table><tr><th>Limitation</th><th>Impact</th><th>Next</th></tr>
+<tr><td>Not certified ASL</td><td>Research demo only</td><td>Deaf review before deployment</td></tr>
+<tr><td>Photoreal blur / fallback</td><td>GAN blur; fallback = animated</td><td>Direct Pose→RGB run + L1/PSNR</td></tr>
+<tr><td>Synthetic calibration</td><td>Quant quality may suffer</td><td>Real How2Sign frames</td></tr>
+<tr><td>Transformer NPU ops</td><td>Qubee may reject LayerNorm/Softmax</td><td>Host embedding/Gather if needed</td></tr>
+<tr><td>NHWC vs NCHW</td><td>Error column empty</td><td>Shape-matched error</td></tr>
+<tr><td>No DTW/PCK yet</td><td>Only MSE/heuristic</td><td>Add DTW + PCK@α</td></tr></table>
+
+<h2>11. Conclusion &amp; Future Work</h2>
+<p>Complete locked-keypoint system with gloss routing, How2Sign pose generation, triple video, Gradio demo, and Lab2-matched NPU path. <strong>Proved:</strong> same keypoints everywhere (30/30, 12/12); NPU <strong>7.38 ms</strong> (≈6–10× CPU); OOV fingerspelling. <strong>Next:</strong> direct Pose→RGB metrics → real calibration → DTW/PCK → full 4-model NPU table → Deaf review of <code>LIBRARY/SCHOOL/I</code>.</p>
+
+<h2>12. Reproducibility — Exact Commands</h2>
+<pre><code># Data + train
+python scripts/download_how2sign.py --what val
+python scripts/pack_keypoints.py --split val
+python train_gloss.py --epochs 40
+python train_pose.py --epochs 80 --batch-size 4 --max-frames 120 --lr 1e-4
+
+# ASL 30
+python scripts/verify_asl_keypoints_30.py
+
+# NPU export (this PC)
+python -m pip install onnx onnxscript
+python scripts/npu_export_onnx.py --model all
+
+# NPU full report
+python scripts/npu_eval_report.py --runs 50 --warmup 10</code></pre>
+
+<h2>13. References</h2>
+<ul>
+<li>Duarte et al., <em>How2Sign</em>, CVPR 2021 — https://how2sign.github.io/</li>
+<li>Saunders et al., <em>Progressive Transformers for End-to-End Sign Language Production</em>, ECCV 2020</li>
+<li>Lifeprint (Dr. Bill Vicars) — https://www.lifeprint.com/ · HandSpeak — https://www.handspeak.com/ · Signing Savvy — https://www.signingsavvy.com/dictionary</li>
+<li>Mobilint Qubee 0.12 (aries2) / maccel 0.30.1 (course Lab2/Lab3)</li>
+</ul>
+
+<h2>Appendices</h2>
+<h3>A. Reviewer one-liners</h3>
+<table><tr><th>Q</th><th>A</th></tr>
+<tr><td>(T,137,2)'s 2?</td><td>(x, y) — 137 = 25+70+21+21 (§4.1)</td></tr>
+<tr><td>DTW?</td><td>Tempo-invariant alignment (§4.2)</td></tr>
+<tr><td>OOV?</td><td>Out-Of-Vocabulary → fingerspelling (§4.4)</td></tr>
+<tr><td>Torch CPU vs ONNX CPU?</td><td>PyTorch CPU vs ONNX CPU — host baselines (§4.5)</td></tr>
+<tr><td>Why one eval script?</td><td>Probes each MXQ's shapes — one driver (§8.3)</td></tr>
+<tr><td>Certified ASL?</td><td>No — research demo (§7.3)</td></tr></table>
+<h3>B. Files</h3>
+<p><code>LipSign_Final_Report.md/.html/.pdf</code> · <code>submission/Group.pptx</code> (rename to <code>Group N.pptx</code>) · <code>ARCHITECTURE.md</code> · <code>npu_package/</code> · <code>outputs/asl_verify_30/</code> · <code>npu/reports/</code></p>
+<h3>C. Attribution</h3>
+<p>How2Sign (Duarte et al.); Progressive Transformers (Saunders et al.); Lab2/Lab3 Mobilint toolchain; Lifeprint/HandSpeak/Signing Savvy as <em>reference descriptions</em> only.</p>
+
+<div class="footer">LipSign — Final Project Report · English → ASL (gloss / pose / fingerspelling / avatar / photoreal) · How2Sign (T,137,2) · Mobilint NPU (ONNX → MXQ → maccel)</div>
+</body></html>

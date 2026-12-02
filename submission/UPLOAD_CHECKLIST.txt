@@ -1,0 +1,34 @@
+LipSign — Group upload checklist
+================================
+
+1) SLIDES
+   - Open: submission/Group.pptx
+   - Rename to your group number before LMS upload, e.g.:
+       Group 2.pptx
+   - Present this deck in-person during class.
+
+2) CODE (one upload per group — not every member)
+   - Zip the LipSign project (or push GitHub link if allowed).
+   - Include: src/, train_*.py, generate_*.py, checkpoints/, pipeline_flow_app.py,
+     ARCHITECTURE.md, README.md
+   - Optional: exclude Dataset/How2sign packed RGB/keypoints (too large).
+
+3) DATASET (do NOT upload full How2Sign)
+   Links for graders:
+   - Project page: https://how2sign.github.io/
+   - Paper: Duarte et al., How2Sign, CVPR 2021
+   - Train keypoints mirror: Hugging Face dataset "aipieces/How2Sign"
+   - Repo download helpers:
+       scripts/download_how2sign.py
+       scripts/download_train_hf.py
+
+4) RUBRIC COVERAGE IN SLIDES
+   1. Domain / Problem .............. slides 3
+   2. Baseline / Dataset / Metrics .. slides 4–5
+   3. Approach / Novelty ............ slides 6–7
+   4. Results ....................... slides 8–9
+   5. Presentation / Demo ........... slides 2, 10–13
+
+Rebuild slides after edits:
+  cd submission
+  node build_slides.js

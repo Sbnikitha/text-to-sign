@@ -1,321 +1,1416 @@
 text,gloss,template
 Where is the library?,LIBRARY WHERE,where_place
+Where's the library?,LIBRARY WHERE,where_place
+Where is library?,LIBRARY WHERE,where_place
 Where is the bathroom?,BATHROOM WHERE,where_place
+Where's the bathroom?,BATHROOM WHERE,where_place
+Where is bathroom?,BATHROOM WHERE,where_place
 Where is the classroom?,CLASSROOM WHERE,where_place
+Where's the classroom?,CLASSROOM WHERE,where_place
+Where is classroom?,CLASSROOM WHERE,where_place
 Where is the office?,OFFICE WHERE,where_place
+Where's the office?,OFFICE WHERE,where_place
+Where is office?,OFFICE WHERE,where_place
 Where is the cafeteria?,CAFETERIA WHERE,where_place
+Where's the cafeteria?,CAFETERIA WHERE,where_place
+Where is cafeteria?,CAFETERIA WHERE,where_place
 Where is the gym?,GYM WHERE,where_place
+Where's the gym?,GYM WHERE,where_place
+Where is gym?,GYM WHERE,where_place
 Where is the lab?,LAB WHERE,where_place
+Where's the lab?,LAB WHERE,where_place
+Where is lab?,LAB WHERE,where_place
 Where is the dorm?,DORM WHERE,where_place
+Where's the dorm?,DORM WHERE,where_place
+Where is dorm?,DORM WHERE,where_place
 Where is the bookstore?,BOOKSTORE WHERE,where_place
+Where's the bookstore?,BOOKSTORE WHERE,where_place
+Where is bookstore?,BOOKSTORE WHERE,where_place
 Where is the clinic?,CLINIC WHERE,where_place
+Where's the clinic?,CLINIC WHERE,where_place
+Where is clinic?,CLINIC WHERE,where_place
 Where is the parking?,PARKING WHERE,where_place
+Where's the parking?,PARKING WHERE,where_place
+Where is parking?,PARKING WHERE,where_place
 Where is the elevator?,ELEVATOR WHERE,where_place
+Where's the elevator?,ELEVATOR WHERE,where_place
+Where is elevator?,ELEVATOR WHERE,where_place
 Where is the auditorium?,AUDITORIUM WHERE,where_place
+Where's the auditorium?,AUDITORIUM WHERE,where_place
+Where is auditorium?,AUDITORIUM WHERE,where_place
 Where is the hallway?,HALLWAY WHERE,where_place
+Where's the hallway?,HALLWAY WHERE,where_place
+Where is hallway?,HALLWAY WHERE,where_place
 Where is the desk?,DESK WHERE,where_place
+Where's the desk?,DESK WHERE,where_place
+Where is desk?,DESK WHERE,where_place
+Where is the kitchen?,KITCHEN WHERE,where_place
+Where's the kitchen?,KITCHEN WHERE,where_place
+Where is kitchen?,KITCHEN WHERE,where_place
+Where is the lounge?,LOUNGE WHERE,where_place
+Where's the lounge?,LOUNGE WHERE,where_place
+Where is lounge?,LOUNGE WHERE,where_place
+Where is the reception?,RECEPTION WHERE,where_place
+Where's the reception?,RECEPTION WHERE,where_place
+Where is reception?,RECEPTION WHERE,where_place
+Where is the stadium?,STADIUM WHERE,where_place
+Where's the stadium?,STADIUM WHERE,where_place
+Where is stadium?,STADIUM WHERE,where_place
+Where is the theater?,THEATER WHERE,where_place
+Where's the theater?,THEATER WHERE,where_place
+Where is theater?,THEATER WHERE,where_place
+Where is the labyrinth?,LABYRINTH WHERE,where_place
+Where's the labyrinth?,LABYRINTH WHERE,where_place
+Where is labyrinth?,LABYRINTH WHERE,where_place
+Where is the courtyard?,COURTYARD WHERE,where_place
+Where's the courtyard?,COURTYARD WHERE,where_place
+Where is courtyard?,COURTYARD WHERE,where_place
+Where is the basement?,BASEMENT WHERE,where_place
+Where's the basement?,BASEMENT WHERE,where_place
+Where is basement?,BASEMENT WHERE,where_place
+Where is the rooftop?,ROOFTOP WHERE,where_place
+Where's the rooftop?,ROOFTOP WHERE,where_place
+Where is rooftop?,ROOFTOP WHERE,where_place
+Where is the entrance?,ENTRANCE WHERE,where_place
+Where's the entrance?,ENTRANCE WHERE,where_place
+Where is entrance?,ENTRANCE WHERE,where_place
+Where is the exit?,EXIT WHERE,where_place
+Where's the exit?,EXIT WHERE,where_place
+Where is exit?,EXIT WHERE,where_place
+Where is the stairs?,STAIRS WHERE,where_place
+Where's the stairs?,STAIRS WHERE,where_place
+Where is stairs?,STAIRS WHERE,where_place
+Where is the locker?,LOCKER WHERE,where_place
+Where's the locker?,LOCKER WHERE,where_place
+Where is locker?,LOCKER WHERE,where_place
+Where is the pool?,POOL WHERE,where_place
+Where's the pool?,POOL WHERE,where_place
+Where is pool?,POOL WHERE,where_place
+Where is the studio?,STUDIO WHERE,where_place
+Where's the studio?,STUDIO WHERE,where_place
+Where is studio?,STUDIO WHERE,where_place
 Can you repeat that?,YOU REPEAT PLEASE,repeat
+Please repeat that.,YOU REPEAT PLEASE,repeat
+Could you repeat that?,YOU REPEAT PLEASE,repeat
+Can you say that again?,YOU REPEAT PLEASE,repeat
+Please say that again.,YOU REPEAT PLEASE,repeat
 I need water.,I NEED WATER,need
+I need a water.,I NEED WATER,need
+I need some water.,I NEED WATER,need
+I need the water.,I NEED WATER,need
 I need help.,I NEED HELP,need
+I need a help.,I NEED HELP,need
+I need some help.,I NEED HELP,need
+I need the help.,I NEED HELP,need
 I need paper.,I NEED PAPER,need
+I need a paper.,I NEED PAPER,need
+I need some paper.,I NEED PAPER,need
+I need the paper.,I NEED PAPER,need
 I need pen.,I NEED PEN,need
+I need a pen.,I NEED PEN,need
+I need some pen.,I NEED PEN,need
+I need the pen.,I NEED PEN,need
 I need book.,I NEED BOOK,need
+I need a book.,I NEED BOOK,need
+I need some book.,I NEED BOOK,need
+I need the book.,I NEED BOOK,need
 I need time.,I NEED TIME,need
+I need a time.,I NEED TIME,need
+I need some time.,I NEED TIME,need
+I need the time.,I NEED TIME,need
 I need food.,I NEED FOOD,need
+I need a food.,I NEED FOOD,need
+I need some food.,I NEED FOOD,need
+I need the food.,I NEED FOOD,need
 I need coffee.,I NEED COFFEE,need
+I need a coffee.,I NEED COFFEE,need
+I need some coffee.,I NEED COFFEE,need
+I need the coffee.,I NEED COFFEE,need
 I need rest.,I NEED REST,need
+I need a rest.,I NEED REST,need
+I need some rest.,I NEED REST,need
+I need the rest.,I NEED REST,need
 I need directions.,I NEED DIRECTIONS,need
+I need a directions.,I NEED DIRECTIONS,need
+I need some directions.,I NEED DIRECTIONS,need
+I need the directions.,I NEED DIRECTIONS,need
 I need charger.,I NEED CHARGER,need
+I need a charger.,I NEED CHARGER,need
+I need some charger.,I NEED CHARGER,need
+I need the charger.,I NEED CHARGER,need
 I need key.,I NEED KEY,need
+I need a key.,I NEED KEY,need
+I need some key.,I NEED KEY,need
+I need the key.,I NEED KEY,need
 I need laptop.,I NEED LAPTOP,need
+I need a laptop.,I NEED LAPTOP,need
+I need some laptop.,I NEED LAPTOP,need
+I need the laptop.,I NEED LAPTOP,need
 I need notebook.,I NEED NOTEBOOK,need
+I need a notebook.,I NEED NOTEBOOK,need
+I need some notebook.,I NEED NOTEBOOK,need
+I need the notebook.,I NEED NOTEBOOK,need
 I need chair.,I NEED CHAIR,need
+I need a chair.,I NEED CHAIR,need
+I need some chair.,I NEED CHAIR,need
+I need the chair.,I NEED CHAIR,need
 I need bag.,I NEED BAG,need
+I need a bag.,I NEED BAG,need
+I need some bag.,I NEED BAG,need
+I need the bag.,I NEED BAG,need
 I need phone.,I NEED PHONE,need
+I need a phone.,I NEED PHONE,need
+I need some phone.,I NEED PHONE,need
+I need the phone.,I NEED PHONE,need
 I need password.,I NEED PASSWORD,need
+I need a password.,I NEED PASSWORD,need
+I need some password.,I NEED PASSWORD,need
+I need the password.,I NEED PASSWORD,need
 I need receipt.,I NEED RECEIPT,need
+I need a receipt.,I NEED RECEIPT,need
+I need some receipt.,I NEED RECEIPT,need
+I need the receipt.,I NEED RECEIPT,need
 I need map.,I NEED MAP,need
+I need a map.,I NEED MAP,need
+I need some map.,I NEED MAP,need
+I need the map.,I NEED MAP,need
 I need ticket.,I NEED TICKET,need
+I need a ticket.,I NEED TICKET,need
+I need some ticket.,I NEED TICKET,need
+I need the ticket.,I NEED TICKET,need
 I need form.,I NEED FORM,need
+I need a form.,I NEED FORM,need
+I need some form.,I NEED FORM,need
+I need the form.,I NEED FORM,need
 I need id.,I NEED ID,need
+I need a id.,I NEED ID,need
+I need some id.,I NEED ID,need
+I need the id.,I NEED ID,need
+I need an id.,I NEED ID,need
 I need jacket.,I NEED JACKET,need
+I need a jacket.,I NEED JACKET,need
+I need some jacket.,I NEED JACKET,need
+I need the jacket.,I NEED JACKET,need
 I need umbrella.,I NEED UMBRELLA,need
+I need a umbrella.,I NEED UMBRELLA,need
+I need some umbrella.,I NEED UMBRELLA,need
+I need the umbrella.,I NEED UMBRELLA,need
+I need an umbrella.,I NEED UMBRELLA,need
 I need medicine.,I NEED MEDICINE,need
+I need a medicine.,I NEED MEDICINE,need
+I need some medicine.,I NEED MEDICINE,need
+I need the medicine.,I NEED MEDICINE,need
 I need towel.,I NEED TOWEL,need
+I need a towel.,I NEED TOWEL,need
+I need some towel.,I NEED TOWEL,need
+I need the towel.,I NEED TOWEL,need
 I need soap.,I NEED SOAP,need
+I need a soap.,I NEED SOAP,need
+I need some soap.,I NEED SOAP,need
+I need the soap.,I NEED SOAP,need
 I need snack.,I NEED SNACK,need
+I need a snack.,I NEED SNACK,need
+I need some snack.,I NEED SNACK,need
+I need the snack.,I NEED SNACK,need
 I need drink.,I NEED DRINK,need
+I need a drink.,I NEED DRINK,need
+I need some drink.,I NEED DRINK,need
+I need the drink.,I NEED DRINK,need
 I need marker.,I NEED MARKER,need
+I need a marker.,I NEED MARKER,need
+I need some marker.,I NEED MARKER,need
+I need the marker.,I NEED MARKER,need
 I need eraser.,I NEED ERASER,need
+I need a eraser.,I NEED ERASER,need
+I need some eraser.,I NEED ERASER,need
+I need the eraser.,I NEED ERASER,need
+I need an eraser.,I NEED ERASER,need
+I need pencil.,I NEED PENCIL,need
+I need a pencil.,I NEED PENCIL,need
+I need some pencil.,I NEED PENCIL,need
+I need the pencil.,I NEED PENCIL,need
+I need folder.,I NEED FOLDER,need
+I need a folder.,I NEED FOLDER,need
+I need some folder.,I NEED FOLDER,need
+I need the folder.,I NEED FOLDER,need
+I need badge.,I NEED BADGE,need
+I need a badge.,I NEED BADGE,need
+I need some badge.,I NEED BADGE,need
+I need the badge.,I NEED BADGE,need
+I need mask.,I NEED MASK,need
+I need a mask.,I NEED MASK,need
+I need some mask.,I NEED MASK,need
+I need the mask.,I NEED MASK,need
+I need battery.,I NEED BATTERY,need
+I need a battery.,I NEED BATTERY,need
+I need some battery.,I NEED BATTERY,need
+I need the battery.,I NEED BATTERY,need
+I need adapter.,I NEED ADAPTER,need
+I need a adapter.,I NEED ADAPTER,need
+I need some adapter.,I NEED ADAPTER,need
+I need the adapter.,I NEED ADAPTER,need
+I need an adapter.,I NEED ADAPTER,need
+I need mouse.,I NEED MOUSE,need
+I need a mouse.,I NEED MOUSE,need
+I need some mouse.,I NEED MOUSE,need
+I need the mouse.,I NEED MOUSE,need
+I need keyboard.,I NEED KEYBOARD,need
+I need a keyboard.,I NEED KEYBOARD,need
+I need some keyboard.,I NEED KEYBOARD,need
+I need the keyboard.,I NEED KEYBOARD,need
+I need monitor.,I NEED MONITOR,need
+I need a monitor.,I NEED MONITOR,need
+I need some monitor.,I NEED MONITOR,need
+I need the monitor.,I NEED MONITOR,need
+I need printer.,I NEED PRINTER,need
+I need a printer.,I NEED PRINTER,need
+I need some printer.,I NEED PRINTER,need
+I need the printer.,I NEED PRINTER,need
+I need stapler.,I NEED STAPLER,need
+I need a stapler.,I NEED STAPLER,need
+I need some stapler.,I NEED STAPLER,need
+I need the stapler.,I NEED STAPLER,need
+I need tape.,I NEED TAPE,need
+I need a tape.,I NEED TAPE,need
+I need some tape.,I NEED TAPE,need
+I need the tape.,I NEED TAPE,need
+I need glue.,I NEED GLUE,need
+I need a glue.,I NEED GLUE,need
+I need some glue.,I NEED GLUE,need
+I need the glue.,I NEED GLUE,need
+I need scissors.,I NEED SCISSORS,need
+I need a scissors.,I NEED SCISSORS,need
+I need some scissors.,I NEED SCISSORS,need
+I need the scissors.,I NEED SCISSORS,need
+I need ruler.,I NEED RULER,need
+I need a ruler.,I NEED RULER,need
+I need some ruler.,I NEED RULER,need
+I need the ruler.,I NEED RULER,need
+I need calculator.,I NEED CALCULATOR,need
+I need a calculator.,I NEED CALCULATOR,need
+I need some calculator.,I NEED CALCULATOR,need
+I need the calculator.,I NEED CALCULATOR,need
+I need flashlight.,I NEED FLASHLIGHT,need
+I need a flashlight.,I NEED FLASHLIGHT,need
+I need some flashlight.,I NEED FLASHLIGHT,need
+I need the flashlight.,I NEED FLASHLIGHT,need
+I need blanket.,I NEED BLANKET,need
+I need a blanket.,I NEED BLANKET,need
+I need some blanket.,I NEED BLANKET,need
+I need the blanket.,I NEED BLANKET,need
 The assignment is due Monday.,ASSIGNMENT MONDAY DUE,due
+Assignment is due Monday.,ASSIGNMENT MONDAY DUE,due
 The assignment is due Tuesday.,ASSIGNMENT TUESDAY DUE,due
+Assignment is due Tuesday.,ASSIGNMENT TUESDAY DUE,due
 The assignment is due Wednesday.,ASSIGNMENT WEDNESDAY DUE,due
+Assignment is due Wednesday.,ASSIGNMENT WEDNESDAY DUE,due
 The assignment is due Thursday.,ASSIGNMENT THURSDAY DUE,due
+Assignment is due Thursday.,ASSIGNMENT THURSDAY DUE,due
 The assignment is due Friday.,ASSIGNMENT FRIDAY DUE,due
+Assignment is due Friday.,ASSIGNMENT FRIDAY DUE,due
 The assignment is due Saturday.,ASSIGNMENT SATURDAY DUE,due
+Assignment is due Saturday.,ASSIGNMENT SATURDAY DUE,due
 The assignment is due Sunday.,ASSIGNMENT SUNDAY DUE,due
+Assignment is due Sunday.,ASSIGNMENT SUNDAY DUE,due
+The assignment is due Today.,ASSIGNMENT TODAY DUE,due
+Assignment is due Today.,ASSIGNMENT TODAY DUE,due
+The assignment is due Tomorrow.,ASSIGNMENT TOMORROW DUE,due
+Assignment is due Tomorrow.,ASSIGNMENT TOMORROW DUE,due
 The homework is due Monday.,HOMEWORK MONDAY DUE,due
+Homework is due Monday.,HOMEWORK MONDAY DUE,due
 The homework is due Tuesday.,HOMEWORK TUESDAY DUE,due
+Homework is due Tuesday.,HOMEWORK TUESDAY DUE,due
 The homework is due Wednesday.,HOMEWORK WEDNESDAY DUE,due
+Homework is due Wednesday.,HOMEWORK WEDNESDAY DUE,due
 The homework is due Thursday.,HOMEWORK THURSDAY DUE,due
+Homework is due Thursday.,HOMEWORK THURSDAY DUE,due
 The homework is due Friday.,HOMEWORK FRIDAY DUE,due
+Homework is due Friday.,HOMEWORK FRIDAY DUE,due
 The homework is due Saturday.,HOMEWORK SATURDAY DUE,due
+Homework is due Saturday.,HOMEWORK SATURDAY DUE,due
 The homework is due Sunday.,HOMEWORK SUNDAY DUE,due
+Homework is due Sunday.,HOMEWORK SUNDAY DUE,due
+The homework is due Today.,HOMEWORK TODAY DUE,due
+Homework is due Today.,HOMEWORK TODAY DUE,due
+The homework is due Tomorrow.,HOMEWORK TOMORROW DUE,due
+Homework is due Tomorrow.,HOMEWORK TOMORROW DUE,due
 The paper is due Monday.,PAPER MONDAY DUE,due
+Paper is due Monday.,PAPER MONDAY DUE,due
 The paper is due Tuesday.,PAPER TUESDAY DUE,due
+Paper is due Tuesday.,PAPER TUESDAY DUE,due
 The paper is due Wednesday.,PAPER WEDNESDAY DUE,due
+Paper is due Wednesday.,PAPER WEDNESDAY DUE,due
 The paper is due Thursday.,PAPER THURSDAY DUE,due
+Paper is due Thursday.,PAPER THURSDAY DUE,due
 The paper is due Friday.,PAPER FRIDAY DUE,due
+Paper is due Friday.,PAPER FRIDAY DUE,due
 The paper is due Saturday.,PAPER SATURDAY DUE,due
+Paper is due Saturday.,PAPER SATURDAY DUE,due
 The paper is due Sunday.,PAPER SUNDAY DUE,due
+Paper is due Sunday.,PAPER SUNDAY DUE,due
+The paper is due Today.,PAPER TODAY DUE,due
+Paper is due Today.,PAPER TODAY DUE,due
+The paper is due Tomorrow.,PAPER TOMORROW DUE,due
+Paper is due Tomorrow.,PAPER TOMORROW DUE,due
 The project is due Monday.,PROJECT MONDAY DUE,due
+Project is due Monday.,PROJECT MONDAY DUE,due
 The project is due Tuesday.,PROJECT TUESDAY DUE,due
+Project is due Tuesday.,PROJECT TUESDAY DUE,due
 The project is due Wednesday.,PROJECT WEDNESDAY DUE,due
+Project is due Wednesday.,PROJECT WEDNESDAY DUE,due
 The project is due Thursday.,PROJECT THURSDAY DUE,due
+Project is due Thursday.,PROJECT THURSDAY DUE,due
 The project is due Friday.,PROJECT FRIDAY DUE,due
+Project is due Friday.,PROJECT FRIDAY DUE,due
 The project is due Saturday.,PROJECT SATURDAY DUE,due
+Project is due Saturday.,PROJECT SATURDAY DUE,due
 The project is due Sunday.,PROJECT SUNDAY DUE,due
+Project is due Sunday.,PROJECT SUNDAY DUE,due
+The project is due Today.,PROJECT TODAY DUE,due
+Project is due Today.,PROJECT TODAY DUE,due
+The project is due Tomorrow.,PROJECT TOMORROW DUE,due
+Project is due Tomorrow.,PROJECT TOMORROW DUE,due
 The quiz is due Monday.,QUIZ MONDAY DUE,due
+Quiz is due Monday.,QUIZ MONDAY DUE,due
 The quiz is due Tuesday.,QUIZ TUESDAY DUE,due
+Quiz is due Tuesday.,QUIZ TUESDAY DUE,due
 The quiz is due Wednesday.,QUIZ WEDNESDAY DUE,due
+Quiz is due Wednesday.,QUIZ WEDNESDAY DUE,due
 The quiz is due Thursday.,QUIZ THURSDAY DUE,due
+Quiz is due Thursday.,QUIZ THURSDAY DUE,due
 The quiz is due Friday.,QUIZ FRIDAY DUE,due
+Quiz is due Friday.,QUIZ FRIDAY DUE,due
 The quiz is due Saturday.,QUIZ SATURDAY DUE,due
+Quiz is due Saturday.,QUIZ SATURDAY DUE,due
 The quiz is due Sunday.,QUIZ SUNDAY DUE,due
+Quiz is due Sunday.,QUIZ SUNDAY DUE,due
+The quiz is due Today.,QUIZ TODAY DUE,due
+Quiz is due Today.,QUIZ TODAY DUE,due
+The quiz is due Tomorrow.,QUIZ TOMORROW DUE,due
+Quiz is due Tomorrow.,QUIZ TOMORROW DUE,due
 The exam is due Monday.,EXAM MONDAY DUE,due
+Exam is due Monday.,EXAM MONDAY DUE,due
 The exam is due Tuesday.,EXAM TUESDAY DUE,due
+Exam is due Tuesday.,EXAM TUESDAY DUE,due
 The exam is due Wednesday.,EXAM WEDNESDAY DUE,due
+Exam is due Wednesday.,EXAM WEDNESDAY DUE,due
 The exam is due Thursday.,EXAM THURSDAY DUE,due
+Exam is due Thursday.,EXAM THURSDAY DUE,due
 The exam is due Friday.,EXAM FRIDAY DUE,due
+Exam is due Friday.,EXAM FRIDAY DUE,due
 The exam is due Saturday.,EXAM SATURDAY DUE,due
+Exam is due Saturday.,EXAM SATURDAY DUE,due
 The exam is due Sunday.,EXAM SUNDAY DUE,due
+Exam is due Sunday.,EXAM SUNDAY DUE,due
+The exam is due Today.,EXAM TODAY DUE,due
+Exam is due Today.,EXAM TODAY DUE,due
+The exam is due Tomorrow.,EXAM TOMORROW DUE,due
+Exam is due Tomorrow.,EXAM TOMORROW DUE,due
 The essay is due Monday.,ESSAY MONDAY DUE,due
+Essay is due Monday.,ESSAY MONDAY DUE,due
 The essay is due Tuesday.,ESSAY TUESDAY DUE,due
+Essay is due Tuesday.,ESSAY TUESDAY DUE,due
 The essay is due Wednesday.,ESSAY WEDNESDAY DUE,due
+Essay is due Wednesday.,ESSAY WEDNESDAY DUE,due
 The essay is due Thursday.,ESSAY THURSDAY DUE,due
+Essay is due Thursday.,ESSAY THURSDAY DUE,due
 The essay is due Friday.,ESSAY FRIDAY DUE,due
+Essay is due Friday.,ESSAY FRIDAY DUE,due
 The essay is due Saturday.,ESSAY SATURDAY DUE,due
+Essay is due Saturday.,ESSAY SATURDAY DUE,due
 The essay is due Sunday.,ESSAY SUNDAY DUE,due
+Essay is due Sunday.,ESSAY SUNDAY DUE,due
+The essay is due Today.,ESSAY TODAY DUE,due
+Essay is due Today.,ESSAY TODAY DUE,due
+The essay is due Tomorrow.,ESSAY TOMORROW DUE,due
+Essay is due Tomorrow.,ESSAY TOMORROW DUE,due
 The report is due Monday.,REPORT MONDAY DUE,due
+Report is due Monday.,REPORT MONDAY DUE,due
 The report is due Tuesday.,REPORT TUESDAY DUE,due
+Report is due Tuesday.,REPORT TUESDAY DUE,due
 The report is due Wednesday.,REPORT WEDNESDAY DUE,due
+Report is due Wednesday.,REPORT WEDNESDAY DUE,due
 The report is due Thursday.,REPORT THURSDAY DUE,due
+Report is due Thursday.,REPORT THURSDAY DUE,due
 The report is due Friday.,REPORT FRIDAY DUE,due
+Report is due Friday.,REPORT FRIDAY DUE,due
 The report is due Saturday.,REPORT SATURDAY DUE,due
+Report is due Saturday.,REPORT SATURDAY DUE,due
 The report is due Sunday.,REPORT SUNDAY DUE,due
+Report is due Sunday.,REPORT SUNDAY DUE,due
+The report is due Today.,REPORT TODAY DUE,due
+Report is due Today.,REPORT TODAY DUE,due
+The report is due Tomorrow.,REPORT TOMORROW DUE,due
+Report is due Tomorrow.,REPORT TOMORROW DUE,due
+The lab is due Monday.,LAB MONDAY DUE,due
+Lab is due Monday.,LAB MONDAY DUE,due
+The lab is due Tuesday.,LAB TUESDAY DUE,due
+Lab is due Tuesday.,LAB TUESDAY DUE,due
+The lab is due Wednesday.,LAB WEDNESDAY DUE,due
+Lab is due Wednesday.,LAB WEDNESDAY DUE,due
+The lab is due Thursday.,LAB THURSDAY DUE,due
+Lab is due Thursday.,LAB THURSDAY DUE,due
+The lab is due Friday.,LAB FRIDAY DUE,due
+Lab is due Friday.,LAB FRIDAY DUE,due
+The lab is due Saturday.,LAB SATURDAY DUE,due
+Lab is due Saturday.,LAB SATURDAY DUE,due
+The lab is due Sunday.,LAB SUNDAY DUE,due
+Lab is due Sunday.,LAB SUNDAY DUE,due
+The lab is due Today.,LAB TODAY DUE,due
+Lab is due Today.,LAB TODAY DUE,due
+The lab is due Tomorrow.,LAB TOMORROW DUE,due
+Lab is due Tomorrow.,LAB TOMORROW DUE,due
+The presentation is due Monday.,PRESENTATION MONDAY DUE,due
+Presentation is due Monday.,PRESENTATION MONDAY DUE,due
+The presentation is due Tuesday.,PRESENTATION TUESDAY DUE,due
+Presentation is due Tuesday.,PRESENTATION TUESDAY DUE,due
+The presentation is due Wednesday.,PRESENTATION WEDNESDAY DUE,due
+Presentation is due Wednesday.,PRESENTATION WEDNESDAY DUE,due
+The presentation is due Thursday.,PRESENTATION THURSDAY DUE,due
+Presentation is due Thursday.,PRESENTATION THURSDAY DUE,due
+The presentation is due Friday.,PRESENTATION FRIDAY DUE,due
+Presentation is due Friday.,PRESENTATION FRIDAY DUE,due
+The presentation is due Saturday.,PRESENTATION SATURDAY DUE,due
+Presentation is due Saturday.,PRESENTATION SATURDAY DUE,due
+The presentation is due Sunday.,PRESENTATION SUNDAY DUE,due
+Presentation is due Sunday.,PRESENTATION SUNDAY DUE,due
+The presentation is due Today.,PRESENTATION TODAY DUE,due
+Presentation is due Today.,PRESENTATION TODAY DUE,due
+The presentation is due Tomorrow.,PRESENTATION TOMORROW DUE,due
+Presentation is due Tomorrow.,PRESENTATION TOMORROW DUE,due
+The thesis is due Monday.,THESIS MONDAY DUE,due
+Thesis is due Monday.,THESIS MONDAY DUE,due
+The thesis is due Tuesday.,THESIS TUESDAY DUE,due
+Thesis is due Tuesday.,THESIS TUESDAY DUE,due
+The thesis is due Wednesday.,THESIS WEDNESDAY DUE,due
+Thesis is due Wednesday.,THESIS WEDNESDAY DUE,due
+The thesis is due Thursday.,THESIS THURSDAY DUE,due
+Thesis is due Thursday.,THESIS THURSDAY DUE,due
+The thesis is due Friday.,THESIS FRIDAY DUE,due
+Thesis is due Friday.,THESIS FRIDAY DUE,due
+The thesis is due Saturday.,THESIS SATURDAY DUE,due
+Thesis is due Saturday.,THESIS SATURDAY DUE,due
+The thesis is due Sunday.,THESIS SUNDAY DUE,due
+Thesis is due Sunday.,THESIS SUNDAY DUE,due
+The thesis is due Today.,THESIS TODAY DUE,due
+Thesis is due Today.,THESIS TODAY DUE,due
+The thesis is due Tomorrow.,THESIS TOMORROW DUE,due
+Thesis is due Tomorrow.,THESIS TOMORROW DUE,due
+The proposal is due Monday.,PROPOSAL MONDAY DUE,due
+Proposal is due Monday.,PROPOSAL MONDAY DUE,due
+The proposal is due Tuesday.,PROPOSAL TUESDAY DUE,due
+Proposal is due Tuesday.,PROPOSAL TUESDAY DUE,due
+The proposal is due Wednesday.,PROPOSAL WEDNESDAY DUE,due
+Proposal is due Wednesday.,PROPOSAL WEDNESDAY DUE,due
+The proposal is due Thursday.,PROPOSAL THURSDAY DUE,due
+Proposal is due Thursday.,PROPOSAL THURSDAY DUE,due
+The proposal is due Friday.,PROPOSAL FRIDAY DUE,due
+Proposal is due Friday.,PROPOSAL FRIDAY DUE,due
+The proposal is due Saturday.,PROPOSAL SATURDAY DUE,due
+Proposal is due Saturday.,PROPOSAL SATURDAY DUE,due
+The proposal is due Sunday.,PROPOSAL SUNDAY DUE,due
+Proposal is due Sunday.,PROPOSAL SUNDAY DUE,due
+The proposal is due Today.,PROPOSAL TODAY DUE,due
+Proposal is due Today.,PROPOSAL TODAY DUE,due
+The proposal is due Tomorrow.,PROPOSAL TOMORROW DUE,due
+Proposal is due Tomorrow.,PROPOSAL TOMORROW DUE,due
 I cannot hear.,I HEAR NOT,cannot
+I can't hear.,I HEAR NOT,cannot
+I can not hear.,I HEAR NOT,cannot
 I cannot see.,I SEE NOT,cannot
+I can't see.,I SEE NOT,cannot
+I can not see.,I SEE NOT,cannot
 I cannot speak.,I SPEAK NOT,cannot
+I can't speak.,I SPEAK NOT,cannot
+I can not speak.,I SPEAK NOT,cannot
 I cannot come.,I COME NOT,cannot
+I can't come.,I COME NOT,cannot
+I can not come.,I COME NOT,cannot
 I cannot stay.,I STAY NOT,cannot
+I can't stay.,I STAY NOT,cannot
+I can not stay.,I STAY NOT,cannot
 I cannot wait.,I WAIT NOT,cannot
+I can't wait.,I WAIT NOT,cannot
+I can not wait.,I WAIT NOT,cannot
 I cannot find.,I FIND NOT,cannot
+I can't find.,I FIND NOT,cannot
+I can not find.,I FIND NOT,cannot
 I cannot open.,I OPEN NOT,cannot
+I can't open.,I OPEN NOT,cannot
+I can not open.,I OPEN NOT,cannot
 I cannot read.,I READ NOT,cannot
+I can't read.,I READ NOT,cannot
+I can not read.,I READ NOT,cannot
 I cannot write.,I WRITE NOT,cannot
+I can't write.,I WRITE NOT,cannot
+I can not write.,I WRITE NOT,cannot
 I cannot sign.,I SIGN NOT,cannot
+I can't sign.,I SIGN NOT,cannot
+I can not sign.,I SIGN NOT,cannot
 I cannot understand.,I UNDERSTAND NOT,cannot
+I can't understand.,I UNDERSTAND NOT,cannot
+I can not understand.,I UNDERSTAND NOT,cannot
 I cannot attend.,I ATTEND NOT,cannot
+I can't attend.,I ATTEND NOT,cannot
+I can not attend.,I ATTEND NOT,cannot
 I cannot finish.,I FINISH NOT,cannot
+I can't finish.,I FINISH NOT,cannot
+I can not finish.,I FINISH NOT,cannot
 I cannot start.,I START NOT,cannot
+I can't start.,I START NOT,cannot
+I can not start.,I START NOT,cannot
 I cannot remember.,I REMEMBER NOT,cannot
+I can't remember.,I REMEMBER NOT,cannot
+I can not remember.,I REMEMBER NOT,cannot
 I cannot forget.,I FORGET NOT,cannot
+I can't forget.,I FORGET NOT,cannot
+I can not forget.,I FORGET NOT,cannot
 I cannot pay.,I PAY NOT,cannot
+I can't pay.,I PAY NOT,cannot
+I can not pay.,I PAY NOT,cannot
 I cannot drive.,I DRIVE NOT,cannot
+I can't drive.,I DRIVE NOT,cannot
+I can not drive.,I DRIVE NOT,cannot
 I cannot walk.,I WALK NOT,cannot
+I can't walk.,I WALK NOT,cannot
+I can not walk.,I WALK NOT,cannot
 I cannot talk.,I TALK NOT,cannot
+I can't talk.,I TALK NOT,cannot
+I can not talk.,I TALK NOT,cannot
 I cannot listen.,I LISTEN NOT,cannot
+I can't listen.,I LISTEN NOT,cannot
+I can not listen.,I LISTEN NOT,cannot
 I cannot focus.,I FOCUS NOT,cannot
+I can't focus.,I FOCUS NOT,cannot
+I can not focus.,I FOCUS NOT,cannot
 I cannot reply.,I REPLY NOT,cannot
+I can't reply.,I REPLY NOT,cannot
+I can not reply.,I REPLY NOT,cannot
+I cannot join.,I JOIN NOT,cannot
+I can't join.,I JOIN NOT,cannot
+I can not join.,I JOIN NOT,cannot
+I cannot leave.,I LEAVE NOT,cannot
+I can't leave.,I LEAVE NOT,cannot
+I can not leave.,I LEAVE NOT,cannot
+I cannot enter.,I ENTER NOT,cannot
+I can't enter.,I ENTER NOT,cannot
+I can not enter.,I ENTER NOT,cannot
+I cannot close.,I CLOSE NOT,cannot
+I can't close.,I CLOSE NOT,cannot
+I can not close.,I CLOSE NOT,cannot
+I cannot help.,I HELP NOT,cannot
+I can't help.,I HELP NOT,cannot
+I can not help.,I HELP NOT,cannot
+I cannot type.,I TYPE NOT,cannot
+I can't type.,I TYPE NOT,cannot
+I can not type.,I TYPE NOT,cannot
+I cannot call.,I CALL NOT,cannot
+I can't call.,I CALL NOT,cannot
+I can not call.,I CALL NOT,cannot
+I cannot email.,I EMAIL NOT,cannot
+I can't email.,I EMAIL NOT,cannot
+I can not email.,I EMAIL NOT,cannot
+I cannot share.,I SHARE NOT,cannot
+I can't share.,I SHARE NOT,cannot
+I can not share.,I SHARE NOT,cannot
+I cannot print.,I PRINT NOT,cannot
+I can't print.,I PRINT NOT,cannot
+I can not print.,I PRINT NOT,cannot
+I cannot upload.,I UPLOAD NOT,cannot
+I can't upload.,I UPLOAD NOT,cannot
+I can not upload.,I UPLOAD NOT,cannot
+I cannot download.,I DOWNLOAD NOT,cannot
+I can't download.,I DOWNLOAD NOT,cannot
+I can not download.,I DOWNLOAD NOT,cannot
 The class is important.,CLASS IMPORTANT,attribute
+Class is important.,CLASS IMPORTANT,attribute
 The class is required.,CLASS REQUIRED,attribute
+Class is required.,CLASS REQUIRED,attribute
 The class is optional.,CLASS OPTIONAL,attribute
+Class is optional.,CLASS OPTIONAL,attribute
 The class is closed.,CLASS CLOSED,attribute
+Class is closed.,CLASS CLOSED,attribute
 The class is open.,CLASS OPEN,attribute
+Class is open.,CLASS OPEN,attribute
 The class is full.,CLASS FULL,attribute
+Class is full.,CLASS FULL,attribute
 The class is cancelled.,CLASS CANCELLED,attribute
+Class is cancelled.,CLASS CANCELLED,attribute
 The class is moved.,CLASS MOVED,attribute
+Class is moved.,CLASS MOVED,attribute
 The class is online.,CLASS ONLINE,attribute
+Class is online.,CLASS ONLINE,attribute
 The class is recorded.,CLASS RECORDED,attribute
+Class is recorded.,CLASS RECORDED,attribute
 The class is long.,CLASS LONG,attribute
+Class is long.,CLASS LONG,attribute
 The class is short.,CLASS SHORT,attribute
+Class is short.,CLASS SHORT,attribute
 The class is hard.,CLASS HARD,attribute
+Class is hard.,CLASS HARD,attribute
 The class is easy.,CLASS EASY,attribute
+Class is easy.,CLASS EASY,attribute
 The class is new.,CLASS NEW,attribute
+Class is new.,CLASS NEW,attribute
 The class is old.,CLASS OLD,attribute
+Class is old.,CLASS OLD,attribute
+The class is busy.,CLASS BUSY,attribute
+Class is busy.,CLASS BUSY,attribute
+The class is free.,CLASS FREE,attribute
+Class is free.,CLASS FREE,attribute
+The class is urgent.,CLASS URGENT,attribute
+Class is urgent.,CLASS URGENT,attribute
+The class is delayed.,CLASS DELAYED,attribute
+Class is delayed.,CLASS DELAYED,attribute
+The class is available.,CLASS AVAILABLE,attribute
+Class is available.,CLASS AVAILABLE,attribute
+The class is private.,CLASS PRIVATE,attribute
+Class is private.,CLASS PRIVATE,attribute
 The meeting is important.,MEETING IMPORTANT,attribute
+Meeting is important.,MEETING IMPORTANT,attribute
 The meeting is required.,MEETING REQUIRED,attribute
+Meeting is required.,MEETING REQUIRED,attribute
 The meeting is optional.,MEETING OPTIONAL,attribute
+Meeting is optional.,MEETING OPTIONAL,attribute
 The meeting is closed.,MEETING CLOSED,attribute
+Meeting is closed.,MEETING CLOSED,attribute
 The meeting is open.,MEETING OPEN,attribute
+Meeting is open.,MEETING OPEN,attribute
 The meeting is full.,MEETING FULL,attribute
+Meeting is full.,MEETING FULL,attribute
 The meeting is cancelled.,MEETING CANCELLED,attribute
+Meeting is cancelled.,MEETING CANCELLED,attribute
 The meeting is moved.,MEETING MOVED,attribute
+Meeting is moved.,MEETING MOVED,attribute
 The meeting is online.,MEETING ONLINE,attribute
+Meeting is online.,MEETING ONLINE,attribute
 The meeting is recorded.,MEETING RECORDED,attribute
+Meeting is recorded.,MEETING RECORDED,attribute
 The meeting is long.,MEETING LONG,attribute
+Meeting is long.,MEETING LONG,attribute
 The meeting is short.,MEETING SHORT,attribute
+Meeting is short.,MEETING SHORT,attribute
 The meeting is hard.,MEETING HARD,attribute
+Meeting is hard.,MEETING HARD,attribute
 The meeting is easy.,MEETING EASY,attribute
+Meeting is easy.,MEETING EASY,attribute
 The meeting is new.,MEETING NEW,attribute
+Meeting is new.,MEETING NEW,attribute
 The meeting is old.,MEETING OLD,attribute
+Meeting is old.,MEETING OLD,attribute
+The meeting is busy.,MEETING BUSY,attribute
+Meeting is busy.,MEETING BUSY,attribute
+The meeting is free.,MEETING FREE,attribute
+Meeting is free.,MEETING FREE,attribute
+The meeting is urgent.,MEETING URGENT,attribute
+Meeting is urgent.,MEETING URGENT,attribute
+The meeting is delayed.,MEETING DELAYED,attribute
+Meeting is delayed.,MEETING DELAYED,attribute
+The meeting is available.,MEETING AVAILABLE,attribute
+Meeting is available.,MEETING AVAILABLE,attribute
+The meeting is private.,MEETING PRIVATE,attribute
+Meeting is private.,MEETING PRIVATE,attribute
 The test is important.,TEST IMPORTANT,attribute
+Test is important.,TEST IMPORTANT,attribute
 The test is required.,TEST REQUIRED,attribute
+Test is required.,TEST REQUIRED,attribute
 The test is optional.,TEST OPTIONAL,attribute
+Test is optional.,TEST OPTIONAL,attribute
 The test is closed.,TEST CLOSED,attribute
+Test is closed.,TEST CLOSED,attribute
 The test is open.,TEST OPEN,attribute
+Test is open.,TEST OPEN,attribute
 The test is full.,TEST FULL,attribute
+Test is full.,TEST FULL,attribute
 The test is cancelled.,TEST CANCELLED,attribute
+Test is cancelled.,TEST CANCELLED,attribute
 The test is moved.,TEST MOVED,attribute
+Test is moved.,TEST MOVED,attribute
 The test is online.,TEST ONLINE,attribute
+Test is online.,TEST ONLINE,attribute
 The test is recorded.,TEST RECORDED,attribute
+Test is recorded.,TEST RECORDED,attribute
 The test is long.,TEST LONG,attribute
+Test is long.,TEST LONG,attribute
 The test is short.,TEST SHORT,attribute
+Test is short.,TEST SHORT,attribute
 The test is hard.,TEST HARD,attribute
+Test is hard.,TEST HARD,attribute
 The test is easy.,TEST EASY,attribute
+Test is easy.,TEST EASY,attribute
 The test is new.,TEST NEW,attribute
+Test is new.,TEST NEW,attribute
 The test is old.,TEST OLD,attribute
+Test is old.,TEST OLD,attribute
+The test is busy.,TEST BUSY,attribute
+Test is busy.,TEST BUSY,attribute
+The test is free.,TEST FREE,attribute
+Test is free.,TEST FREE,attribute
+The test is urgent.,TEST URGENT,attribute
+Test is urgent.,TEST URGENT,attribute
+The test is delayed.,TEST DELAYED,attribute
+Test is delayed.,TEST DELAYED,attribute
+The test is available.,TEST AVAILABLE,attribute
+Test is available.,TEST AVAILABLE,attribute
+The test is private.,TEST PRIVATE,attribute
+Test is private.,TEST PRIVATE,attribute
 The lecture is important.,LECTURE IMPORTANT,attribute
+Lecture is important.,LECTURE IMPORTANT,attribute
 The lecture is required.,LECTURE REQUIRED,attribute
+Lecture is required.,LECTURE REQUIRED,attribute
 The lecture is optional.,LECTURE OPTIONAL,attribute
+Lecture is optional.,LECTURE OPTIONAL,attribute
 The lecture is closed.,LECTURE CLOSED,attribute
+Lecture is closed.,LECTURE CLOSED,attribute
 The lecture is open.,LECTURE OPEN,attribute
+Lecture is open.,LECTURE OPEN,attribute
 The lecture is full.,LECTURE FULL,attribute
+Lecture is full.,LECTURE FULL,attribute
 The lecture is cancelled.,LECTURE CANCELLED,attribute
+Lecture is cancelled.,LECTURE CANCELLED,attribute
 The lecture is moved.,LECTURE MOVED,attribute
+Lecture is moved.,LECTURE MOVED,attribute
 The lecture is online.,LECTURE ONLINE,attribute
+Lecture is online.,LECTURE ONLINE,attribute
 The lecture is recorded.,LECTURE RECORDED,attribute
+Lecture is recorded.,LECTURE RECORDED,attribute
 The lecture is long.,LECTURE LONG,attribute
+Lecture is long.,LECTURE LONG,attribute
 The lecture is short.,LECTURE SHORT,attribute
+Lecture is short.,LECTURE SHORT,attribute
 The lecture is hard.,LECTURE HARD,attribute
+Lecture is hard.,LECTURE HARD,attribute
 The lecture is easy.,LECTURE EASY,attribute
+Lecture is easy.,LECTURE EASY,attribute
 The lecture is new.,LECTURE NEW,attribute
+Lecture is new.,LECTURE NEW,attribute
 The lecture is old.,LECTURE OLD,attribute
+Lecture is old.,LECTURE OLD,attribute
+The lecture is busy.,LECTURE BUSY,attribute
+Lecture is busy.,LECTURE BUSY,attribute
+The lecture is free.,LECTURE FREE,attribute
+Lecture is free.,LECTURE FREE,attribute
+The lecture is urgent.,LECTURE URGENT,attribute
+Lecture is urgent.,LECTURE URGENT,attribute
+The lecture is delayed.,LECTURE DELAYED,attribute
+Lecture is delayed.,LECTURE DELAYED,attribute
+The lecture is available.,LECTURE AVAILABLE,attribute
+Lecture is available.,LECTURE AVAILABLE,attribute
+The lecture is private.,LECTURE PRIVATE,attribute
+Lecture is private.,LECTURE PRIVATE,attribute
 The course is important.,COURSE IMPORTANT,attribute
+Course is important.,COURSE IMPORTANT,attribute
 The course is required.,COURSE REQUIRED,attribute
+Course is required.,COURSE REQUIRED,attribute
 The course is optional.,COURSE OPTIONAL,attribute
+Course is optional.,COURSE OPTIONAL,attribute
 The course is closed.,COURSE CLOSED,attribute
+Course is closed.,COURSE CLOSED,attribute
 The course is open.,COURSE OPEN,attribute
+Course is open.,COURSE OPEN,attribute
 The course is full.,COURSE FULL,attribute
+Course is full.,COURSE FULL,attribute
 The course is cancelled.,COURSE CANCELLED,attribute
+Course is cancelled.,COURSE CANCELLED,attribute
 The course is moved.,COURSE MOVED,attribute
+Course is moved.,COURSE MOVED,attribute
 The course is online.,COURSE ONLINE,attribute
+Course is online.,COURSE ONLINE,attribute
 The course is recorded.,COURSE RECORDED,attribute
+Course is recorded.,COURSE RECORDED,attribute
 The course is long.,COURSE LONG,attribute
+Course is long.,COURSE LONG,attribute
 The course is short.,COURSE SHORT,attribute
+Course is short.,COURSE SHORT,attribute
 The course is hard.,COURSE HARD,attribute
+Course is hard.,COURSE HARD,attribute
 The course is easy.,COURSE EASY,attribute
+Course is easy.,COURSE EASY,attribute
 The course is new.,COURSE NEW,attribute
+Course is new.,COURSE NEW,attribute
 The course is old.,COURSE OLD,attribute
+Course is old.,COURSE OLD,attribute
+The course is busy.,COURSE BUSY,attribute
+Course is busy.,COURSE BUSY,attribute
+The course is free.,COURSE FREE,attribute
+Course is free.,COURSE FREE,attribute
+The course is urgent.,COURSE URGENT,attribute
+Course is urgent.,COURSE URGENT,attribute
+The course is delayed.,COURSE DELAYED,attribute
+Course is delayed.,COURSE DELAYED,attribute
+The course is available.,COURSE AVAILABLE,attribute
+Course is available.,COURSE AVAILABLE,attribute
+The course is private.,COURSE PRIVATE,attribute
+Course is private.,COURSE PRIVATE,attribute
 The workshop is important.,WORKSHOP IMPORTANT,attribute
+Workshop is important.,WORKSHOP IMPORTANT,attribute
 The workshop is required.,WORKSHOP REQUIRED,attribute
+Workshop is required.,WORKSHOP REQUIRED,attribute
 The workshop is optional.,WORKSHOP OPTIONAL,attribute
+Workshop is optional.,WORKSHOP OPTIONAL,attribute
 The workshop is closed.,WORKSHOP CLOSED,attribute
+Workshop is closed.,WORKSHOP CLOSED,attribute
 The workshop is open.,WORKSHOP OPEN,attribute
+Workshop is open.,WORKSHOP OPEN,attribute
 The workshop is full.,WORKSHOP FULL,attribute
+Workshop is full.,WORKSHOP FULL,attribute
 The workshop is cancelled.,WORKSHOP CANCELLED,attribute
+Workshop is cancelled.,WORKSHOP CANCELLED,attribute
 The workshop is moved.,WORKSHOP MOVED,attribute
+Workshop is moved.,WORKSHOP MOVED,attribute
 The workshop is online.,WORKSHOP ONLINE,attribute
+Workshop is online.,WORKSHOP ONLINE,attribute
 The workshop is recorded.,WORKSHOP RECORDED,attribute
+Workshop is recorded.,WORKSHOP RECORDED,attribute
 The workshop is long.,WORKSHOP LONG,attribute
+Workshop is long.,WORKSHOP LONG,attribute
 The workshop is short.,WORKSHOP SHORT,attribute
+Workshop is short.,WORKSHOP SHORT,attribute
 The workshop is hard.,WORKSHOP HARD,attribute
+Workshop is hard.,WORKSHOP HARD,attribute
 The workshop is easy.,WORKSHOP EASY,attribute
+Workshop is easy.,WORKSHOP EASY,attribute
 The workshop is new.,WORKSHOP NEW,attribute
+Workshop is new.,WORKSHOP NEW,attribute
 The workshop is old.,WORKSHOP OLD,attribute
+Workshop is old.,WORKSHOP OLD,attribute
+The workshop is busy.,WORKSHOP BUSY,attribute
+Workshop is busy.,WORKSHOP BUSY,attribute
+The workshop is free.,WORKSHOP FREE,attribute
+Workshop is free.,WORKSHOP FREE,attribute
+The workshop is urgent.,WORKSHOP URGENT,attribute
+Workshop is urgent.,WORKSHOP URGENT,attribute
+The workshop is delayed.,WORKSHOP DELAYED,attribute
+Workshop is delayed.,WORKSHOP DELAYED,attribute
+The workshop is available.,WORKSHOP AVAILABLE,attribute
+Workshop is available.,WORKSHOP AVAILABLE,attribute
+The workshop is private.,WORKSHOP PRIVATE,attribute
+Workshop is private.,WORKSHOP PRIVATE,attribute
 The seminar is important.,SEMINAR IMPORTANT,attribute
+Seminar is important.,SEMINAR IMPORTANT,attribute
 The seminar is required.,SEMINAR REQUIRED,attribute
+Seminar is required.,SEMINAR REQUIRED,attribute
 The seminar is optional.,SEMINAR OPTIONAL,attribute
+Seminar is optional.,SEMINAR OPTIONAL,attribute
 The seminar is closed.,SEMINAR CLOSED,attribute
+Seminar is closed.,SEMINAR CLOSED,attribute
 The seminar is open.,SEMINAR OPEN,attribute
+Seminar is open.,SEMINAR OPEN,attribute
 The seminar is full.,SEMINAR FULL,attribute
+Seminar is full.,SEMINAR FULL,attribute
 The seminar is cancelled.,SEMINAR CANCELLED,attribute
+Seminar is cancelled.,SEMINAR CANCELLED,attribute
 The seminar is moved.,SEMINAR MOVED,attribute
+Seminar is moved.,SEMINAR MOVED,attribute
 The seminar is online.,SEMINAR ONLINE,attribute
+Seminar is online.,SEMINAR ONLINE,attribute
 The seminar is recorded.,SEMINAR RECORDED,attribute
+Seminar is recorded.,SEMINAR RECORDED,attribute
 The seminar is long.,SEMINAR LONG,attribute
+Seminar is long.,SEMINAR LONG,attribute
 The seminar is short.,SEMINAR SHORT,attribute
+Seminar is short.,SEMINAR SHORT,attribute
 The seminar is hard.,SEMINAR HARD,attribute
+Seminar is hard.,SEMINAR HARD,attribute
 The seminar is easy.,SEMINAR EASY,attribute
+Seminar is easy.,SEMINAR EASY,attribute
 The seminar is new.,SEMINAR NEW,attribute
+Seminar is new.,SEMINAR NEW,attribute
 The seminar is old.,SEMINAR OLD,attribute
+Seminar is old.,SEMINAR OLD,attribute
+The seminar is busy.,SEMINAR BUSY,attribute
+Seminar is busy.,SEMINAR BUSY,attribute
+The seminar is free.,SEMINAR FREE,attribute
+Seminar is free.,SEMINAR FREE,attribute
+The seminar is urgent.,SEMINAR URGENT,attribute
+Seminar is urgent.,SEMINAR URGENT,attribute
+The seminar is delayed.,SEMINAR DELAYED,attribute
+Seminar is delayed.,SEMINAR DELAYED,attribute
+The seminar is available.,SEMINAR AVAILABLE,attribute
+Seminar is available.,SEMINAR AVAILABLE,attribute
+The seminar is private.,SEMINAR PRIVATE,attribute
+Seminar is private.,SEMINAR PRIVATE,attribute
 The tutorial is important.,TUTORIAL IMPORTANT,attribute
+Tutorial is important.,TUTORIAL IMPORTANT,attribute
 The tutorial is required.,TUTORIAL REQUIRED,attribute
+Tutorial is required.,TUTORIAL REQUIRED,attribute
 The tutorial is optional.,TUTORIAL OPTIONAL,attribute
+Tutorial is optional.,TUTORIAL OPTIONAL,attribute
 The tutorial is closed.,TUTORIAL CLOSED,attribute
+Tutorial is closed.,TUTORIAL CLOSED,attribute
 The tutorial is open.,TUTORIAL OPEN,attribute
+Tutorial is open.,TUTORIAL OPEN,attribute
 The tutorial is full.,TUTORIAL FULL,attribute
+Tutorial is full.,TUTORIAL FULL,attribute
 The tutorial is cancelled.,TUTORIAL CANCELLED,attribute
+Tutorial is cancelled.,TUTORIAL CANCELLED,attribute
 The tutorial is moved.,TUTORIAL MOVED,attribute
+Tutorial is moved.,TUTORIAL MOVED,attribute
 The tutorial is online.,TUTORIAL ONLINE,attribute
+Tutorial is online.,TUTORIAL ONLINE,attribute
 The tutorial is recorded.,TUTORIAL RECORDED,attribute
+Tutorial is recorded.,TUTORIAL RECORDED,attribute
 The tutorial is long.,TUTORIAL LONG,attribute
+Tutorial is long.,TUTORIAL LONG,attribute
 The tutorial is short.,TUTORIAL SHORT,attribute
+Tutorial is short.,TUTORIAL SHORT,attribute
 The tutorial is hard.,TUTORIAL HARD,attribute
+Tutorial is hard.,TUTORIAL HARD,attribute
 The tutorial is easy.,TUTORIAL EASY,attribute
+Tutorial is easy.,TUTORIAL EASY,attribute
 The tutorial is new.,TUTORIAL NEW,attribute
+Tutorial is new.,TUTORIAL NEW,attribute
 The tutorial is old.,TUTORIAL OLD,attribute
+Tutorial is old.,TUTORIAL OLD,attribute
+The tutorial is busy.,TUTORIAL BUSY,attribute
+Tutorial is busy.,TUTORIAL BUSY,attribute
+The tutorial is free.,TUTORIAL FREE,attribute
+Tutorial is free.,TUTORIAL FREE,attribute
+The tutorial is urgent.,TUTORIAL URGENT,attribute
+Tutorial is urgent.,TUTORIAL URGENT,attribute
+The tutorial is delayed.,TUTORIAL DELAYED,attribute
+Tutorial is delayed.,TUTORIAL DELAYED,attribute
+The tutorial is available.,TUTORIAL AVAILABLE,attribute
+Tutorial is available.,TUTORIAL AVAILABLE,attribute
+The tutorial is private.,TUTORIAL PRIVATE,attribute
+Tutorial is private.,TUTORIAL PRIVATE,attribute
 The lesson is important.,LESSON IMPORTANT,attribute
+Lesson is important.,LESSON IMPORTANT,attribute
 The lesson is required.,LESSON REQUIRED,attribute
+Lesson is required.,LESSON REQUIRED,attribute
 The lesson is optional.,LESSON OPTIONAL,attribute
+Lesson is optional.,LESSON OPTIONAL,attribute
 The lesson is closed.,LESSON CLOSED,attribute
+Lesson is closed.,LESSON CLOSED,attribute
 The lesson is open.,LESSON OPEN,attribute
+Lesson is open.,LESSON OPEN,attribute
 The lesson is full.,LESSON FULL,attribute
+Lesson is full.,LESSON FULL,attribute
 The lesson is cancelled.,LESSON CANCELLED,attribute
+Lesson is cancelled.,LESSON CANCELLED,attribute
 The lesson is moved.,LESSON MOVED,attribute
+Lesson is moved.,LESSON MOVED,attribute
 The lesson is online.,LESSON ONLINE,attribute
+Lesson is online.,LESSON ONLINE,attribute
 The lesson is recorded.,LESSON RECORDED,attribute
+Lesson is recorded.,LESSON RECORDED,attribute
 The lesson is long.,LESSON LONG,attribute
+Lesson is long.,LESSON LONG,attribute
 The lesson is short.,LESSON SHORT,attribute
+Lesson is short.,LESSON SHORT,attribute
 The lesson is hard.,LESSON HARD,attribute
+Lesson is hard.,LESSON HARD,attribute
 The lesson is easy.,LESSON EASY,attribute
+Lesson is easy.,LESSON EASY,attribute
 The lesson is new.,LESSON NEW,attribute
+Lesson is new.,LESSON NEW,attribute
 The lesson is old.,LESSON OLD,attribute
+Lesson is old.,LESSON OLD,attribute
+The lesson is busy.,LESSON BUSY,attribute
+Lesson is busy.,LESSON BUSY,attribute
+The lesson is free.,LESSON FREE,attribute
+Lesson is free.,LESSON FREE,attribute
+The lesson is urgent.,LESSON URGENT,attribute
+Lesson is urgent.,LESSON URGENT,attribute
+The lesson is delayed.,LESSON DELAYED,attribute
+Lesson is delayed.,LESSON DELAYED,attribute
+The lesson is available.,LESSON AVAILABLE,attribute
+Lesson is available.,LESSON AVAILABLE,attribute
+The lesson is private.,LESSON PRIVATE,attribute
+Lesson is private.,LESSON PRIVATE,attribute
 The session is important.,SESSION IMPORTANT,attribute
+Session is important.,SESSION IMPORTANT,attribute
 The session is required.,SESSION REQUIRED,attribute
+Session is required.,SESSION REQUIRED,attribute
 The session is optional.,SESSION OPTIONAL,attribute
+Session is optional.,SESSION OPTIONAL,attribute
 The session is closed.,SESSION CLOSED,attribute
+Session is closed.,SESSION CLOSED,attribute
 The session is open.,SESSION OPEN,attribute
+Session is open.,SESSION OPEN,attribute
 The session is full.,SESSION FULL,attribute
+Session is full.,SESSION FULL,attribute
 The session is cancelled.,SESSION CANCELLED,attribute
+Session is cancelled.,SESSION CANCELLED,attribute
 The session is moved.,SESSION MOVED,attribute
+Session is moved.,SESSION MOVED,attribute
 The session is online.,SESSION ONLINE,attribute
+Session is online.,SESSION ONLINE,attribute
 The session is recorded.,SESSION RECORDED,attribute
+Session is recorded.,SESSION RECORDED,attribute
 The session is long.,SESSION LONG,attribute
+Session is long.,SESSION LONG,attribute
 The session is short.,SESSION SHORT,attribute
+Session is short.,SESSION SHORT,attribute
 The session is hard.,SESSION HARD,attribute
+Session is hard.,SESSION HARD,attribute
 The session is easy.,SESSION EASY,attribute
+Session is easy.,SESSION EASY,attribute
 The session is new.,SESSION NEW,attribute
+Session is new.,SESSION NEW,attribute
 The session is old.,SESSION OLD,attribute
+Session is old.,SESSION OLD,attribute
+The session is busy.,SESSION BUSY,attribute
+Session is busy.,SESSION BUSY,attribute
+The session is free.,SESSION FREE,attribute
+Session is free.,SESSION FREE,attribute
+The session is urgent.,SESSION URGENT,attribute
+Session is urgent.,SESSION URGENT,attribute
+The session is delayed.,SESSION DELAYED,attribute
+Session is delayed.,SESSION DELAYED,attribute
+The session is available.,SESSION AVAILABLE,attribute
+Session is available.,SESSION AVAILABLE,attribute
+The session is private.,SESSION PRIVATE,attribute
+Session is private.,SESSION PRIVATE,attribute
 The presentation is important.,PRESENTATION IMPORTANT,attribute
+Presentation is important.,PRESENTATION IMPORTANT,attribute
 The presentation is required.,PRESENTATION REQUIRED,attribute
+Presentation is required.,PRESENTATION REQUIRED,attribute
 The presentation is optional.,PRESENTATION OPTIONAL,attribute
+Presentation is optional.,PRESENTATION OPTIONAL,attribute
 The presentation is closed.,PRESENTATION CLOSED,attribute
+Presentation is closed.,PRESENTATION CLOSED,attribute
 The presentation is open.,PRESENTATION OPEN,attribute
+Presentation is open.,PRESENTATION OPEN,attribute
 The presentation is full.,PRESENTATION FULL,attribute
+Presentation is full.,PRESENTATION FULL,attribute
 The presentation is cancelled.,PRESENTATION CANCELLED,attribute
+Presentation is cancelled.,PRESENTATION CANCELLED,attribute
 The presentation is moved.,PRESENTATION MOVED,attribute
+Presentation is moved.,PRESENTATION MOVED,attribute
 The presentation is online.,PRESENTATION ONLINE,attribute
+Presentation is online.,PRESENTATION ONLINE,attribute
 The presentation is recorded.,PRESENTATION RECORDED,attribute
+Presentation is recorded.,PRESENTATION RECORDED,attribute
 The presentation is long.,PRESENTATION LONG,attribute
+Presentation is long.,PRESENTATION LONG,attribute
 The presentation is short.,PRESENTATION SHORT,attribute
+Presentation is short.,PRESENTATION SHORT,attribute
 The presentation is hard.,PRESENTATION HARD,attribute
+Presentation is hard.,PRESENTATION HARD,attribute
 The presentation is easy.,PRESENTATION EASY,attribute
+Presentation is easy.,PRESENTATION EASY,attribute
 The presentation is new.,PRESENTATION NEW,attribute
+Presentation is new.,PRESENTATION NEW,attribute
 The presentation is old.,PRESENTATION OLD,attribute
+Presentation is old.,PRESENTATION OLD,attribute
+The presentation is busy.,PRESENTATION BUSY,attribute
+Presentation is busy.,PRESENTATION BUSY,attribute
+The presentation is free.,PRESENTATION FREE,attribute
+Presentation is free.,PRESENTATION FREE,attribute
+The presentation is urgent.,PRESENTATION URGENT,attribute
+Presentation is urgent.,PRESENTATION URGENT,attribute
+The presentation is delayed.,PRESENTATION DELAYED,attribute
+Presentation is delayed.,PRESENTATION DELAYED,attribute
+The presentation is available.,PRESENTATION AVAILABLE,attribute
+Presentation is available.,PRESENTATION AVAILABLE,attribute
+The presentation is private.,PRESENTATION PRIVATE,attribute
+Presentation is private.,PRESENTATION PRIVATE,attribute
 The review is important.,REVIEW IMPORTANT,attribute
+Review is important.,REVIEW IMPORTANT,attribute
 The review is required.,REVIEW REQUIRED,attribute
+Review is required.,REVIEW REQUIRED,attribute
 The review is optional.,REVIEW OPTIONAL,attribute
+Review is optional.,REVIEW OPTIONAL,attribute
 The review is closed.,REVIEW CLOSED,attribute
+Review is closed.,REVIEW CLOSED,attribute
 The review is open.,REVIEW OPEN,attribute
+Review is open.,REVIEW OPEN,attribute
 The review is full.,REVIEW FULL,attribute
+Review is full.,REVIEW FULL,attribute
 The review is cancelled.,REVIEW CANCELLED,attribute
+Review is cancelled.,REVIEW CANCELLED,attribute
 The review is moved.,REVIEW MOVED,attribute
+Review is moved.,REVIEW MOVED,attribute
 The review is online.,REVIEW ONLINE,attribute
+Review is online.,REVIEW ONLINE,attribute
 The review is recorded.,REVIEW RECORDED,attribute
+Review is recorded.,REVIEW RECORDED,attribute
 The review is long.,REVIEW LONG,attribute
+Review is long.,REVIEW LONG,attribute
 The review is short.,REVIEW SHORT,attribute
+Review is short.,REVIEW SHORT,attribute
 The review is hard.,REVIEW HARD,attribute
+Review is hard.,REVIEW HARD,attribute
 The review is easy.,REVIEW EASY,attribute
+Review is easy.,REVIEW EASY,attribute
 The review is new.,REVIEW NEW,attribute
+Review is new.,REVIEW NEW,attribute
 The review is old.,REVIEW OLD,attribute
+Review is old.,REVIEW OLD,attribute
+The review is busy.,REVIEW BUSY,attribute
+Review is busy.,REVIEW BUSY,attribute
+The review is free.,REVIEW FREE,attribute
+Review is free.,REVIEW FREE,attribute
+The review is urgent.,REVIEW URGENT,attribute
+Review is urgent.,REVIEW URGENT,attribute
+The review is delayed.,REVIEW DELAYED,attribute
+Review is delayed.,REVIEW DELAYED,attribute
+The review is available.,REVIEW AVAILABLE,attribute
+Review is available.,REVIEW AVAILABLE,attribute
+The review is private.,REVIEW PRIVATE,attribute
+Review is private.,REVIEW PRIVATE,attribute
+The lab is important.,LAB IMPORTANT,attribute
+Lab is important.,LAB IMPORTANT,attribute
+The lab is required.,LAB REQUIRED,attribute
+Lab is required.,LAB REQUIRED,attribute
+The lab is optional.,LAB OPTIONAL,attribute
+Lab is optional.,LAB OPTIONAL,attribute
+The lab is closed.,LAB CLOSED,attribute
+Lab is closed.,LAB CLOSED,attribute
+The lab is open.,LAB OPEN,attribute
+Lab is open.,LAB OPEN,attribute
+The lab is full.,LAB FULL,attribute
+Lab is full.,LAB FULL,attribute
+The lab is cancelled.,LAB CANCELLED,attribute
+Lab is cancelled.,LAB CANCELLED,attribute
+The lab is moved.,LAB MOVED,attribute
+Lab is moved.,LAB MOVED,attribute
+The lab is online.,LAB ONLINE,attribute
+Lab is online.,LAB ONLINE,attribute
+The lab is recorded.,LAB RECORDED,attribute
+Lab is recorded.,LAB RECORDED,attribute
+The lab is long.,LAB LONG,attribute
+Lab is long.,LAB LONG,attribute
+The lab is short.,LAB SHORT,attribute
+Lab is short.,LAB SHORT,attribute
+The lab is hard.,LAB HARD,attribute
+Lab is hard.,LAB HARD,attribute
+The lab is easy.,LAB EASY,attribute
+Lab is easy.,LAB EASY,attribute
+The lab is new.,LAB NEW,attribute
+Lab is new.,LAB NEW,attribute
+The lab is old.,LAB OLD,attribute
+Lab is old.,LAB OLD,attribute
+The lab is busy.,LAB BUSY,attribute
+Lab is busy.,LAB BUSY,attribute
+The lab is free.,LAB FREE,attribute
+Lab is free.,LAB FREE,attribute
+The lab is urgent.,LAB URGENT,attribute
+Lab is urgent.,LAB URGENT,attribute
+The lab is delayed.,LAB DELAYED,attribute
+Lab is delayed.,LAB DELAYED,attribute
+The lab is available.,LAB AVAILABLE,attribute
+Lab is available.,LAB AVAILABLE,attribute
+The lab is private.,LAB PRIVATE,attribute
+Lab is private.,LAB PRIVATE,attribute
+The office is important.,OFFICE IMPORTANT,attribute
+Office is important.,OFFICE IMPORTANT,attribute
+The office is required.,OFFICE REQUIRED,attribute
+Office is required.,OFFICE REQUIRED,attribute
+The office is optional.,OFFICE OPTIONAL,attribute
+Office is optional.,OFFICE OPTIONAL,attribute
+The office is closed.,OFFICE CLOSED,attribute
+Office is closed.,OFFICE CLOSED,attribute
+The office is open.,OFFICE OPEN,attribute
+Office is open.,OFFICE OPEN,attribute
+The office is full.,OFFICE FULL,attribute
+Office is full.,OFFICE FULL,attribute
+The office is cancelled.,OFFICE CANCELLED,attribute
+Office is cancelled.,OFFICE CANCELLED,attribute
+The office is moved.,OFFICE MOVED,attribute
+Office is moved.,OFFICE MOVED,attribute
+The office is online.,OFFICE ONLINE,attribute
+Office is online.,OFFICE ONLINE,attribute
+The office is recorded.,OFFICE RECORDED,attribute
+Office is recorded.,OFFICE RECORDED,attribute
+The office is long.,OFFICE LONG,attribute
+Office is long.,OFFICE LONG,attribute
+The office is short.,OFFICE SHORT,attribute
+Office is short.,OFFICE SHORT,attribute
+The office is hard.,OFFICE HARD,attribute
+Office is hard.,OFFICE HARD,attribute
+The office is easy.,OFFICE EASY,attribute
+Office is easy.,OFFICE EASY,attribute
+The office is new.,OFFICE NEW,attribute
+Office is new.,OFFICE NEW,attribute
+The office is old.,OFFICE OLD,attribute
+Office is old.,OFFICE OLD,attribute
+The office is busy.,OFFICE BUSY,attribute
+Office is busy.,OFFICE BUSY,attribute
+The office is free.,OFFICE FREE,attribute
+Office is free.,OFFICE FREE,attribute
+The office is urgent.,OFFICE URGENT,attribute
+Office is urgent.,OFFICE URGENT,attribute
+The office is delayed.,OFFICE DELAYED,attribute
+Office is delayed.,OFFICE DELAYED,attribute
+The office is available.,OFFICE AVAILABLE,attribute
+Office is available.,OFFICE AVAILABLE,attribute
+The office is private.,OFFICE PRIVATE,attribute
+Office is private.,OFFICE PRIVATE,attribute
+The clinic is important.,CLINIC IMPORTANT,attribute
+Clinic is important.,CLINIC IMPORTANT,attribute
+The clinic is required.,CLINIC REQUIRED,attribute
+Clinic is required.,CLINIC REQUIRED,attribute
+The clinic is optional.,CLINIC OPTIONAL,attribute
+Clinic is optional.,CLINIC OPTIONAL,attribute
+The clinic is closed.,CLINIC CLOSED,attribute
+Clinic is closed.,CLINIC CLOSED,attribute
+The clinic is open.,CLINIC OPEN,attribute
+Clinic is open.,CLINIC OPEN,attribute
+The clinic is full.,CLINIC FULL,attribute
+Clinic is full.,CLINIC FULL,attribute
+The clinic is cancelled.,CLINIC CANCELLED,attribute
+Clinic is cancelled.,CLINIC CANCELLED,attribute
+The clinic is moved.,CLINIC MOVED,attribute
+Clinic is moved.,CLINIC MOVED,attribute
+The clinic is online.,CLINIC ONLINE,attribute
+Clinic is online.,CLINIC ONLINE,attribute
+The clinic is recorded.,CLINIC RECORDED,attribute
+Clinic is recorded.,CLINIC RECORDED,attribute
+The clinic is long.,CLINIC LONG,attribute
+Clinic is long.,CLINIC LONG,attribute
+The clinic is short.,CLINIC SHORT,attribute
+Clinic is short.,CLINIC SHORT,attribute
+The clinic is hard.,CLINIC HARD,attribute
+Clinic is hard.,CLINIC HARD,attribute
+The clinic is easy.,CLINIC EASY,attribute
+Clinic is easy.,CLINIC EASY,attribute
+The clinic is new.,CLINIC NEW,attribute
+Clinic is new.,CLINIC NEW,attribute
+The clinic is old.,CLINIC OLD,attribute
+Clinic is old.,CLINIC OLD,attribute
+The clinic is busy.,CLINIC BUSY,attribute
+Clinic is busy.,CLINIC BUSY,attribute
+The clinic is free.,CLINIC FREE,attribute
+Clinic is free.,CLINIC FREE,attribute
+The clinic is urgent.,CLINIC URGENT,attribute
+Clinic is urgent.,CLINIC URGENT,attribute
+The clinic is delayed.,CLINIC DELAYED,attribute
+Clinic is delayed.,CLINIC DELAYED,attribute
+The clinic is available.,CLINIC AVAILABLE,attribute
+Clinic is available.,CLINIC AVAILABLE,attribute
+The clinic is private.,CLINIC PRIVATE,attribute
+Clinic is private.,CLINIC PRIVATE,attribute
+The library is important.,LIBRARY IMPORTANT,attribute
+Library is important.,LIBRARY IMPORTANT,attribute
+The library is required.,LIBRARY REQUIRED,attribute
+Library is required.,LIBRARY REQUIRED,attribute
+The library is optional.,LIBRARY OPTIONAL,attribute
+Library is optional.,LIBRARY OPTIONAL,attribute
+The library is closed.,LIBRARY CLOSED,attribute
+Library is closed.,LIBRARY CLOSED,attribute
+The library is open.,LIBRARY OPEN,attribute
+Library is open.,LIBRARY OPEN,attribute
+The library is full.,LIBRARY FULL,attribute
+Library is full.,LIBRARY FULL,attribute
+The library is cancelled.,LIBRARY CANCELLED,attribute
+Library is cancelled.,LIBRARY CANCELLED,attribute
+The library is moved.,LIBRARY MOVED,attribute
+Library is moved.,LIBRARY MOVED,attribute
+The library is online.,LIBRARY ONLINE,attribute
+Library is online.,LIBRARY ONLINE,attribute
+The library is recorded.,LIBRARY RECORDED,attribute
+Library is recorded.,LIBRARY RECORDED,attribute
+The library is long.,LIBRARY LONG,attribute
+Library is long.,LIBRARY LONG,attribute
+The library is short.,LIBRARY SHORT,attribute
+Library is short.,LIBRARY SHORT,attribute
+The library is hard.,LIBRARY HARD,attribute
+Library is hard.,LIBRARY HARD,attribute
+The library is easy.,LIBRARY EASY,attribute
+Library is easy.,LIBRARY EASY,attribute
+The library is new.,LIBRARY NEW,attribute
+Library is new.,LIBRARY NEW,attribute
+The library is old.,LIBRARY OLD,attribute
+Library is old.,LIBRARY OLD,attribute
+The library is busy.,LIBRARY BUSY,attribute
+Library is busy.,LIBRARY BUSY,attribute
+The library is free.,LIBRARY FREE,attribute
+Library is free.,LIBRARY FREE,attribute
+The library is urgent.,LIBRARY URGENT,attribute
+Library is urgent.,LIBRARY URGENT,attribute
+The library is delayed.,LIBRARY DELAYED,attribute
+Library is delayed.,LIBRARY DELAYED,attribute
+The library is available.,LIBRARY AVAILABLE,attribute
+Library is available.,LIBRARY AVAILABLE,attribute
+The library is private.,LIBRARY PRIVATE,attribute
+Library is private.,LIBRARY PRIVATE,attribute
+The event is important.,EVENT IMPORTANT,attribute
+Event is important.,EVENT IMPORTANT,attribute
+The event is required.,EVENT REQUIRED,attribute
+Event is required.,EVENT REQUIRED,attribute
+The event is optional.,EVENT OPTIONAL,attribute
+Event is optional.,EVENT OPTIONAL,attribute
+The event is closed.,EVENT CLOSED,attribute
+Event is closed.,EVENT CLOSED,attribute
+The event is open.,EVENT OPEN,attribute
+Event is open.,EVENT OPEN,attribute
+The event is full.,EVENT FULL,attribute
+Event is full.,EVENT FULL,attribute
+The event is cancelled.,EVENT CANCELLED,attribute
+Event is cancelled.,EVENT CANCELLED,attribute
+The event is moved.,EVENT MOVED,attribute
+Event is moved.,EVENT MOVED,attribute
+The event is online.,EVENT ONLINE,attribute
+Event is online.,EVENT ONLINE,attribute
+The event is recorded.,EVENT RECORDED,attribute
+Event is recorded.,EVENT RECORDED,attribute
+The event is long.,EVENT LONG,attribute
+Event is long.,EVENT LONG,attribute
+The event is short.,EVENT SHORT,attribute
+Event is short.,EVENT SHORT,attribute
+The event is hard.,EVENT HARD,attribute
+Event is hard.,EVENT HARD,attribute
+The event is easy.,EVENT EASY,attribute
+Event is easy.,EVENT EASY,attribute
+The event is new.,EVENT NEW,attribute
+Event is new.,EVENT NEW,attribute
+The event is old.,EVENT OLD,attribute
+Event is old.,EVENT OLD,attribute
+The event is busy.,EVENT BUSY,attribute
+Event is busy.,EVENT BUSY,attribute
+The event is free.,EVENT FREE,attribute
+Event is free.,EVENT FREE,attribute
+The event is urgent.,EVENT URGENT,attribute
+Event is urgent.,EVENT URGENT,attribute
+The event is delayed.,EVENT DELAYED,attribute
+Event is delayed.,EVENT DELAYED,attribute
+The event is available.,EVENT AVAILABLE,attribute
+Event is available.,EVENT AVAILABLE,attribute
+The event is private.,EVENT PRIVATE,attribute
+Event is private.,EVENT PRIVATE,attribute
+The deadline is important.,DEADLINE IMPORTANT,attribute
+Deadline is important.,DEADLINE IMPORTANT,attribute
+The deadline is required.,DEADLINE REQUIRED,attribute
+Deadline is required.,DEADLINE REQUIRED,attribute
+The deadline is optional.,DEADLINE OPTIONAL,attribute
+Deadline is optional.,DEADLINE OPTIONAL,attribute
+The deadline is closed.,DEADLINE CLOSED,attribute
+Deadline is closed.,DEADLINE CLOSED,attribute
+The deadline is open.,DEADLINE OPEN,attribute
+Deadline is open.,DEADLINE OPEN,attribute
+The deadline is full.,DEADLINE FULL,attribute
+Deadline is full.,DEADLINE FULL,attribute
+The deadline is cancelled.,DEADLINE CANCELLED,attribute
+Deadline is cancelled.,DEADLINE CANCELLED,attribute
+The deadline is moved.,DEADLINE MOVED,attribute
+Deadline is moved.,DEADLINE MOVED,attribute
+The deadline is online.,DEADLINE ONLINE,attribute
+Deadline is online.,DEADLINE ONLINE,attribute
+The deadline is recorded.,DEADLINE RECORDED,attribute
+Deadline is recorded.,DEADLINE RECORDED,attribute
+The deadline is long.,DEADLINE LONG,attribute
+Deadline is long.,DEADLINE LONG,attribute
+The deadline is short.,DEADLINE SHORT,attribute
+Deadline is short.,DEADLINE SHORT,attribute
+The deadline is hard.,DEADLINE HARD,attribute
+Deadline is hard.,DEADLINE HARD,attribute
+The deadline is easy.,DEADLINE EASY,attribute
+Deadline is easy.,DEADLINE EASY,attribute
+The deadline is new.,DEADLINE NEW,attribute
+Deadline is new.,DEADLINE NEW,attribute
+The deadline is old.,DEADLINE OLD,attribute
+Deadline is old.,DEADLINE OLD,attribute
+The deadline is busy.,DEADLINE BUSY,attribute
+Deadline is busy.,DEADLINE BUSY,attribute
+The deadline is free.,DEADLINE FREE,attribute
+Deadline is free.,DEADLINE FREE,attribute
+The deadline is urgent.,DEADLINE URGENT,attribute
+Deadline is urgent.,DEADLINE URGENT,attribute
+The deadline is delayed.,DEADLINE DELAYED,attribute
+Deadline is delayed.,DEADLINE DELAYED,attribute
+The deadline is available.,DEADLINE AVAILABLE,attribute
+Deadline is available.,DEADLINE AVAILABLE,attribute
+The deadline is private.,DEADLINE PRIVATE,attribute
+Deadline is private.,DEADLINE PRIVATE,attribute

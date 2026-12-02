@@ -1,0 +1,11 @@
+NEXT (lab PC) — copy Lab2 DL exactly
+====================================
+1. Copy npu_package CONTENTS → C:\NPU_Projects
+2. Docker: mobilint/qbcompiler:0.12-cpu-ubuntu22.04
+3. pip install qubee wheel → python compile_mxq.py --model pose_to_rgb
+4. Exit Docker
+5. pip install maccel wheel → python evaluate_npu.py --model pose_to_rgb
+6. Show professor: mean NPU latency + numerical agreement CSV/report
+
+If you bring a different evaluation script later, put it next to
+evaluate_npu.py and run it the same way (Windows + maccel, outside Docker).

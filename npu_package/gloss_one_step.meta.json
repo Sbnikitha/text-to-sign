@@ -1,0 +1,8 @@
+{
+  "src_len": 32,
+  "ys_len": 8,
+  "vocab_out": 180,
+  "pad_id": 0,
+  "sos_id": 1,
+  "eos_id": 2
+}

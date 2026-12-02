@@ -1,0 +1,250 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{url}
+\def\BibTeX{{\fontname{bibtex}}}
+
+\begin{document}
+
+\title{LipSign: Locked-Keypoint English-to-ASL Production\\
+with Detailed Architectures and Mobilint NPU Acceleration}
+
+\author{
+\IEEEauthorblockN{Student Name One\IEEEauthorrefmark{1}, Student Name Two\IEEEauthorrefmark{1}, Student Name Three\IEEEauthorrefmark{2}}
+\IEEEauthorblockA{\IEEEauthorrefmark{1}Group 2, Department of Computer Engineering \& Computer Science\\
+San Jose State University\\
+Email: \{s1, s2\}@sjsu.edu \IEEEauthorrefmark{2}Advisor Name\\
+Email: advisor@sjsu.edu}
+}
+
+\maketitle
+
+\begin{abstract}
+We present LipSign, a locked-keypoint system that converts English sentences into American Sign Language (ASL) videos. A single pose tensor $(T,137,2)$ drives four synchronized outputs: skeleton keypoints, heatmap, animated signer, and photoreal signer. A gloss transformer, a counter-guided Progressive Transformer trained on How2Sign, a lexical router with 605 glosses of which 80 are dictionary-following designed signs, procedural fingerspelling for out-of-vocabulary (OOV) words, and a Pose-to-RGB U-Net are combined so no video can drift from the keypoints. All neural models are exported to fixed-shape ONNX, compiled with Qubee on Docker to Mobilint MXQ, and evaluated with maccel. For Pose-to-RGB (warmup 10, runs 50, lab host), Torch CPU is 44.69\,ms, ONNX Runtime CPU 75.44\,ms, Torch GPU (RTX 5080) 3.96\,ms, and Mobilint NPU 7.38\,ms (p50 7.28, p95 7.91, 135.4 fps), i.e.\ $\approx$6.1$\times$ faster than Torch CPU and $\approx$10.2$\times$ faster than ORT CPU; the discrete GPU remains fastest. Pose generation reaches validation MSE 0.00698 (RMSE 0.084 shoulder widths). On a unit test of the 80 designed signs, all 80 pass dictionary-derived motion checks; the remaining 528 glosses are explicitly labelled ``placeholder motion --- not real ASL'' in the UI with a Lifeprint link, rather than presented as genuine signs. LipSign is a research demo, not certified ASL.
+\end{abstract}
+
+\begin{IEEEkeywords}
+ASL production, sign language synthesis, Progressive Transformer, pose-to-RGB, How2Sign, Mobilint NPU, ONNX, MXQ, fingerspelling
+\end{IEEEkeywords}
+
+%=====================================================================
+\section{Introduction}
+%=====================================================================
+American Sign Language (ASL) is spatial and temporal: handshape, location, movement, palm orientation, and non-manual cues (eyebrows, mouth) jointly encode meaning. Text-to-sign therefore differs fundamentally from speech synthesis --- a wrong hand location or a missing movement changes the sign. Accessibility, education, and assistive technology motivate automatic English-to-ASL production that is readable, realistic, and honest about its limits.
+
+The domain of this project is \emph{sign language production} (synthesis), distinct from sign language \emph{recognition} (video-to-text). The input is English text; the output is continuous sign motion rendered as video. The problems we target are: (1) \emph{representation} at joint resolution (body, face, both hands) so fingerspelling survives; (2) \emph{temporal coherence} over tens of frames without jitter; (3) \emph{vocabulary openness} --- names and rare words must be fingerspelled, not hallucinated as fake signs; (4) \emph{rendering consistency} --- skeleton, heatmap, animated, and photoreal views must follow the identical keypoints; and (5) \emph{edge efficiency} --- neural steps must run on an NPU at interactive latency.
+
+Our purpose is an end-to-end pipeline satisfying the first four requirements simultaneously on a Mobilint Aries NPU. We contribute (i) a locked-keypoint four-output design; (ii) 80 dictionary-following designed signs with per-sign motion checks and explicit placeholder labelling for the rest; (iii) a one-step NPU decomposition for autoregressive transformers; and (iv) a Lab2-matched per-model ONNX/MXQ/maccel protocol with CPU/GPU/NPU measurement. This paper follows the course rubric: domain and challenges (Sec.~1), baselines, dataset and metrics (Sec.~2), approach and novelty with detailed architectures (Sec.~3), comparative results including NPU (Sec.~4), and conclusions (Sec.~5).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig_pipeline.png}
+\caption{LipSign pipeline. English is routed to gloss, then encoded to $(T,137,2)$. The same pose drives keypoints, heatmap, animated, and photoreal videos. The Pose-to-RGB U-Net is the NPU-accelerated step.}
+\label{fig:pipeline}
+\end{figure*}
+
+%=====================================================================
+\section{Related Works}
+%=====================================================================
+\subsection{Sign language recognition vs.\ production}
+Recognition maps video to text using datasets such as How2Sign \cite{how2sign2021}, ChicagoFSWild, WLASL, and ASL Citizen, evaluated by word/letter accuracy and WER. Production is the inverse and harder: it must invent plausible continuous motion, not classify it. Retrieval baselines copy the nearest How2Sign clip, but break the locked-keypoint guarantee and ignore predicted pose. Grammar/rule baselines map fixed templates to gloss and procedural motion, but cover only a narrow grammar. Neither reports continuous-pose error on How2Sign.
+
+\subsection{Baseline deep models}
+Progressive Transformers \cite{saunders2020} generate continuous pose from English with a frame-counter embedding and are the strongest baseline for pose production; we adopt them as the pose model. Pose-to-RGB GANs/UNets synthesise RGB from pose, but are blurry and still require correct pose; early attempts that pasted a static face produced ghosting, showing realism cannot be decoupled from motion. Gloss transformers translate English to gloss tokens, but trained only on school templates they overfit and hallucinate on open sentences (e.g.\ ``LAB NEW'' for a name), so we do not trust them alone for unknowns. Fingerspelling decoders (character-to-pose MLPs) exist, but procedural handshapes are more controllable for names. The remaining gaps we address are: no single pose driving four synchronized outputs; no per-model NPU path with latency/error proof; and no ASL-dictionary motion audit on generated keypoints.
+
+\subsection{Dataset and evaluation metrics}
+We use How2Sign \cite{how2sign2021}: 31,128 train / 1,741 validation / 2,322 test sentences in the paper (31,047 / 1,739 / 2,343 packed here). OpenPose JSON is packed to normalized $(T,137,2)$ arrays (25 body $+$ 70 face $+$ 21 $+$ 21 hands; 2 $=$ $(x,y)$; confidence dropped; shoulder-width normalization). Gloss supervision is 320 template pairs (256 train / 64 validation, seed 42), because public How2Sign CSVs give English without gloss lines. A lexical vocabulary maps everyday/school English to 605 unique glosses; unknown words are fingerspelled. No ChicagoFSWild/WLASL/ASL Citizen data are used, and full How2Sign is not uploaded (download helpers are provided).
+
+Table~\ref{tab:metrics} defines the metrics used throughout: pose MSE/RMSE in shoulder widths, PCK, DTW, gloss exact-match, OOV rate, RGB L1/PSNR, and NPU mean/p50/p95 latency, FPS, speedup, and max error versus ONNX Runtime.
+
+\begin{table}[t]
+\centering
+\caption{Evaluation metrics. Lower is better except PCK/FPS/PSNR.}
+\label{tab:metrics}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Metric & Definition & Read \\
+\midrule
+MSE / RMSE & Squared / root error (norm.) & Lower \\
+PCK & \% joints within $\alpha\times$ width & Higher \\
+DTW & Tempo-invariant alignment dist. & Lower \\
+OOV & Out-Of-Vocabulary rate & Fingerspelled \\
+L1 / PSNR & Pixel error / dB quality & Low / High \\
+mean/p50/p95 & Latency avg/median/p95 (ms) & Lower \\
+FPS / speedup & $1000/$mean; host/NPU & Higher \\
+Max err & Max $|$diff$|$ vs ORT & Near 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%=====================================================================
+\section{Methods}
+%=====================================================================
+\subsection{Overview and routing}
+Figure~\ref{fig:pipeline} shows the pipeline. English is routed in three ways: school templates use rule-based gloss; exact How2Sign validation sentences use the Progressive Transformer directly; all other sentences use the lexical router (known word $\to$ sign gloss, unknown/name $\to$ fingerspelling). The neural gloss transformer is shown and logged, but the videos follow the \emph{final} gloss, because the neural model hallucinates on open text. This routing is a safeguard against hallucinated gloss.
+
+\subsection{Detailed architectures}
+All layer counts below are read from the trained checkpoints, not from documentation. Table~\ref{tab:arch} is the scorecard; Table~\ref{tab:unet} expands the U-Net.
+
+\begin{table*}[t]
+\centering
+\caption{Architecture scorecard (from checkpoints). FFN = feed-forward block; MHA = multi-head attention.}
+\label{tab:arch}
+\begin{tabular}{@{}p{2.6cm}p{2.2cm}p{1.2cm}p{1.2cm}p{2.6cm}p{0.9cm}p{1.4cm}@{}}
+\toprule
+Model & Role & Layers & MHA / FFN & Feed-forward & Convs & Params \\
+\midrule
+Gloss Transformer & English $\to$ gloss (Step 1, shown) & 3 enc $+$ 3 dec & 9 / 6 & 192$\to$768$\to$192, 8 heads, $d$=192 & 0 & 3.23M \\
+Progressive Transformer & English $\to$ $(T,137,2)$ (Step 2, How2Sign) & 3 enc $+$ 3 dec & 9 / 6 & 256$\to$512$\to$256, 8 heads, $d$=256 & 0 & 8.30M \\
+Fingerspell decoder (MLP) & char $\to$ pose (trained, \emph{not} used) & 3 Linear & 0 / 0 & 128$\to$256$\to$256$\to$274 & 0 & 0.17M \\
+Pose-to-RGB U-Net (G) & pose map $\to$ photoreal (Step 4, NPU) & 6 down $+$ 6 up & 0 / 0 & --- (convs only) & 12 & 29.25M \\
+PatchGAN (D) & real/fake critic (\emph{training only}) & 5 conv & 0 / 0 & --- & 5 & 2.77M \\
+Skeleton / Heatmap / Animated & draw + warp (Steps 2--3) & none & 0 / 0 & --- & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\textbf{Gloss Transformer (3.23M).} Source embedding $193\times192$ + position $64\times192$; 3 encoder layers (self-attention, 8 heads, $d_k$=24, FFN $192\to768\to192$); target embedding $180\times192$; 3 decoder layers (causal self-attention + cross-attention + FFN); output Linear $192\to180$ gloss tokens; 15 LayerNorms; greedy decoding. No convolutions, no \texttt{nn.Transformer} (from-scratch blocks).
+
+\textbf{Progressive Transformer (8.30M).} Token embedding $15813\times256$ + position $512\times256$; 3 encoder layers (FFN $256\to512\to256$); decoder input = pose projection $274\to256$ + counter embedding $121\times256$ (frame progress); 3 decoder layers (causal + cross attention); output Linear $256\to274$ (137 points $\times$ $(x,y)$), autoregressive for up to 120 frames. Validation MSE 0.00698.
+
+\textbf{Pose-to-RGB U-Net (29.25M).} Input $1\times6\times256\times256$ (3 pose-condition channels $+$ 3 reference-signer channels, locked person). Table~\ref{tab:unet} lists every convolution. Norms are InstanceNorm ($\times$10), activations LeakyReLU ($\times$6) / ReLU ($\times$5) / Tanh ($\times$1), with 5 skip concatenations. Best L1 0.0213 at epoch 67. The PatchGAN discriminator (5 convs, 2.77M) is used only in training and is \emph{not} in the inference/NPU graph.
+
+\begin{table}[t]
+\centering
+\caption{Pose-to-RGB U-Net, layer by layer (all $4\times4$ kernels).}
+\label{tab:unet}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Layer & Operation & Output \\
+\midrule
+down1 & Conv2d s2, $6\to64$, +LeakyReLU & $128^2\times64$ \\
+down2 & Conv2d s2, $64\to128$, +IN+LReLU & $64^2\times128$ \\
+down3 & Conv2d s2, $128\to256$, +IN+LReLU & $32^2\times256$ \\
+down4 & Conv2d s2, $256\to512$, +IN+LReLU & $16^2\times512$ \\
+down5 & Conv2d s2, $512\to512$, +IN+LReLU & $8^2\times512$ \\
+down6 & Conv2d s2, $512\to512$, +IN+LReLU & $4^2\times512$ \\
+up1 & ConvT s2, $512\to512$, +IN+ReLU, skip d5 & $8^2\times1024$ \\
+up2 & ConvT s2, $512\to1024$, +IN+ReLU, skip d4 & $16^2\times1024$ \\
+up3 & ConvT s2, $256\to1024$, +IN+ReLU, skip d3 & $32^2\times512$ \\
+up4 & ConvT s2, $128\to512$, +IN+ReLU, skip d2 & $64^2\times256$ \\
+up5 & ConvT s2, $64\to256$, +IN+ReLU, skip d1 & $128^2\times128$ \\
+up6 & ConvT s2, $128\to3$, +Tanh & $256^2\times3$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Signs, fingerspelling, and renderers.} The lexical vocabulary holds 605 unique glosses. \textbf{80 are designed signs}: multi-keyframe motions written to Lifeprint descriptions (e.g.\ HOW: C-hands knuckles-touching rolling forward to palm-up; NAME: H-hands tap twice; STUDY: book hand + finger wiggle, verified from Lifeprint). The other 528 use a placeholder motion and are \emph{labelled as such} in the UI with a Lifeprint search link --- we do not present them as real ASL. OOV names are fingerspelled letter-by-letter with per-letter labels (e.g.\ \texttt{NIKITHA [N] (1/7)}). The skeleton, heatmap, and keypoint-locked animated signer are non-neural renderers (0 parameters) drawing or warping from the same $(T,137,2)$.
+
+\subsection{NPU acceleration}
+Each neural model is exported to a fixed-shape ONNX one-step graph (Table~\ref{tab:onnx}): the host loops tokens/frames, the NPU executes each step. Qubee compatibility required removing ONNX \texttt{Equal} (pad-mask \texttt{eq}), replacing \texttt{Erf}/GELU with ReLU, using finite $-10^4$ causal masks instead of $-\infty$, and fixed int64 position buffers so \texttt{Gather} receives integer indices. Compilation follows Lab2: copy to \texttt{C:\textbackslash NPU\_Projects}, compile in Docker (\texttt{mobilint/qbcompiler:0.12}, Qubee \texttt{mxq\_compile}, \texttt{inference\_scheme=single}, real-format calibration for Pose-to-RGB), then evaluate on Windows with \texttt{maccel} (\texttt{Model(path)}), probing each MXQ's own input shapes.
+
+\begin{table}[t]
+\centering
+\caption{Fixed-shape ONNX per neural model (one driver script, per-MXQ shape probing).}
+\label{tab:onnx}
+\begin{tabular}{@{}lll@{}}
+\toprule
+ONNX & Role & Fixed input \\
+\midrule
+\texttt{pose\_to\_rgb.onnx} & Pose+ref $\to$ RGB U-Net & $1{\times}6{\times}256{\times}256$ \\
+\texttt{gloss\_one\_step.onnx} & Gloss decoder step & src 32, ys 8 \\
+\texttt{pose\_encode.onnx} & Text encoder & tokens 48 \\
+\texttt{pose\_one\_step.onnx} & Pose decoder step & memory + hist 16 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%=====================================================================
+\section{Results}
+%=====================================================================
+\subsection{Pose, gloss, and sign correctness}
+Progressive Transformer training (31,047 clips, 80 epochs) gives validation MSE 0.00698, RMSE 0.084 shoulder widths (train MSE 0.00515) --- mild train/val gap, but not by itself a guarantee of correct ASL. The gloss transformer reaches $\approx$40/64 exact-match on template validation. For the 80 designed signs, a unit test (\texttt{scripts/test\_all\_signs.py}) checks each sign's trajectory against its dictionary description (circle, tap, point, swap, cheek, temple-to-palm, etc.): \textbf{80/80 pass} (Fig.~\ref{fig:signs}). An earlier 30-sentence end-to-end run (predating the sign rewrite) found animated/photoreal frame-count identity in 30/30 and 12/12 cases, with heuristic agreement 25 pass / 7 fail / 40 no-heuristic; it is retained as historical evidence of consistency, not of linguistic correctness. Figure~\ref{fig:all} shows start frames of all 80 signs; Fig.~\ref{fig:kp} shows keypoints beside the raw U-Net output for ``How are you?'' --- arms follow the keypoints, fingers remain blurry, which is the model's real limit.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.48\textwidth]{figures/fig_signs.png}
+\caption{Left: 80/80 designed signs pass dictionary-derived checks. Right: 605 glosses = 80 designed (well) + 528 labelled placeholders.}
+\label{fig:signs}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.48\textwidth]{figures/fig_all_signs.png}
+\caption{Start frame of each of the 80 designed signs (label burned in). Motion, not this still, is what the checker verifies.}
+\label{fig:all}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.48\textwidth]{figures/fig_kp_vs_unet.png}
+\caption{Keypoints (left) vs raw Pose-to-RGB U-Net (right) for HOW / YOU. Same pose; photoreal shows the model's own pixels (blurry hands), not retrieved clips.}
+\label{fig:kp}
+\end{figure}
+
+\subsection{NPU: CPU vs GPU vs NPU}
+Table~\ref{tab:npu} is the headline comparison on the lab host (Pose-to-RGB, warmup 10 / runs 50). The NPU (7.38\,ms) is $\approx$6.1$\times$ faster than Torch CPU and $\approx$10.2$\times$ faster than ORT CPU, at 135.4 fps --- suitable for interactive per-frame rendering. The discrete GPU (3.96\,ms) is still fastest, so the valid claim is NPU versus CPU, not versus GPU. Table~\ref{tab:allbench} benchmarks all four ONNX models on this machine (Torch CPU/GPU, ORT CPU; warmup 5 / runs 30, random inputs); the NPU column for the three transformer graphs is filled on the Mobilint host with \texttt{evaluate\_npu.py} after MXQ compilation (all four MXQs compile), while Pose-to-RGB NPU latency above is already measured.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.48\textwidth]{figures/fig_npu_latency.png}
+\caption{Pose-to-RGB mean latency: NPU beats both CPU paths; GPU is fastest.}
+\label{fig:npu}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Pose-to-RGB, lab host (warmup 10 / runs 50).}
+\label{tab:npu}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Backend & Mean & p50 & p95 & FPS & Err \\
+\midrule
+Torch CPU & 44.69 & 43.77 & 54.21 & 22.4 & 8.6e-06 \\
+ORT CPU & 75.44 & 72.52 & 124.59 & 13.3 & 0.0 \\
+Torch GPU & 3.96 & 4.00 & 5.27 & 252.7 & 0.005 \\
+\textbf{NPU} & \textbf{7.38} & \textbf{7.28} & \textbf{7.91} & \textbf{135.4} & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{All ONNX models, this machine (warmup 5 / runs 30, mean ms).}
+\label{tab:allbench}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+ONNX & Torch CPU & Torch GPU & ORT CPU \\
+\midrule
+gloss\_one\_step & 14.13 & 7.05 & 7.04 \\
+pose\_encode & 6.34 & 2.65 & 6.32 \\
+pose\_one\_step & 10.85 & 4.33 & 4.70 \\
+pose\_to\_rgb & 64.27 & 3.87 & 76.31 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Demo}
+The Gradio UI (port 7861) has two screens: (1) inference --- left steps, right gloss strip, four videos (keypoints, heatmap, animated, photoreal), and a real-ASL dictionary comparison box with per-sign pass/fail and placeholder labels; (2) an animated pipeline diagram with the scorecard of Table~\ref{tab:arch}. Sequential Run Next makes the locked-keypoint property visually obvious.
+
+%=====================================================================
+\section{Conclusions}
+%=====================================================================
+LipSign delivers a complete locked-keypoint English-to-ASL system with detailed, checkpoint-verified architectures (Table~\ref{tab:arch}), 80 dictionary-following signs (80/80 checks pass), explicit placeholder labelling for the remaining 528 glosses, four synchronized videos from one $(T,137,2)$ tensor, and a measured Mobilint NPU result (7.38\,ms, $\approx$6--10$\times$ CPU, 135 fps) alongside CPU/GPU baselines. Limitations are explicit: 2D keypoints cannot show depth, palm orientation, or brows; photoreal hands are blurry; the 528 placeholder glosses still need per-word Lifeprint work; and DTW/PCK plus real-frame NPU calibration remain future work. Code, ONNX/MXQ packages, and verification scripts are provided for reproduction.
+
+\section*{Acknowledgment}
+We thank the course staff for the Lab2/Lab3 Mobilint toolchain and the How2Sign authors. Lifeprint (ASL University, Dr.\ Bill Vicars), HandSpeak, and Signing Savvy are used as dictionary reference only.
+
+\begin{thebibliography}{00}
+\bibitem{how2sign2021} M.~Duarte et al., ``How2Sign: A Large-scale Multimodal Dataset for Continuous American Sign Language,'' \emph{CVPR}, 2021.
+\bibitem{saunders2020} C.~Saunders, N.~C. Camg\"oz, and R.~Bowden, ``Progressive Transformers for End-to-End Sign Language Production,'' \emph{ECCV}, 2020.
+\bibitem{lifeprint} B.~Vicars, ``American Sign Language: `how','' ASL University (Lifeprint), \url{https://www.lifeprint.com/asl101/pages-signs/h/how.htm} (accessed Dec.~2026).
+\end{thebibliography}
+
+\end{document}

@@ -114,14 +114,79 @@ def normalize_pose(pose: np.ndarray) -> np.ndarray:
     return out
 
 
-def denormalize_for_draw(pose: np.ndarray, width=640, height=368) -> np.ndarray:
-    """Map normalized pose into pixel space for the avatar canvas."""
+def denormalize_for_draw(pose: np.ndarray, width=640, height=368, fit=True) -> np.ndarray:
+    """Map normalized pose into pixel space for the avatar canvas.
+
+    If fit=True, auto-scale/center using the pose bbox so the face and hands
+    stay on-screen (fixed scale was clipping the head above the frame).
+    """
     out = pose.astype(np.float32).copy()
+    if fit:
+        return _fit_pose_to_canvas(out, width, height)
     scale = min(width, height) * 0.35
     cx, cy = width * 0.5, height * 0.38
     out[..., 0] = out[..., 0] * scale + cx
     out[..., 1] = out[..., 1] * scale + cy
     return out
+
+
+def camera_from_sequence(
+    poses: np.ndarray,
+    width: int = 640,
+    height: int = 368,
+    margin: float = 0.10,
+    upper_body: bool = True,
+):
+    """One fixed camera for a whole clip (prevents per-frame jump/zoom).
+
+    upper_body=True zooms torso→head (+hands), like a signing close-up.
+    """
+    arr = poses.astype(np.float32)
+    if arr.ndim == 2:
+        arr = arr[None]
+    if upper_body:
+        # Torso→head close-up: neck/shoulders/arms + face + hands (no hips/legs).
+        keep = list(range(0, 8)) + list(range(15, 19))
+        keep += list(range(BODY, BODY + FACE + HAND + HAND))
+        pts = arr[:, keep, :].reshape(-1, 2)
+    else:
+        pts = arr.reshape(-1, 2)
+    valid = np.linalg.norm(pts, axis=-1) > 1e-6
+    if not np.any(valid):
+        return {
+            "scale": float(min(width, height) * 0.45),
+            "center": np.zeros(2, dtype=np.float32),
+            "canvas_c": np.array([width * 0.5, height * 0.45], dtype=np.float32),
+        }
+    box = pts[valid]
+    min_xy = box.min(axis=0)
+    max_xy = box.max(axis=0)
+    span = np.maximum(max_xy - min_xy, 1e-3)
+    # pad a bit so hand beside face is not clipped
+    pad = 0.08 * span
+    min_xy = min_xy - pad
+    max_xy = max_xy + pad
+    span = np.maximum(max_xy - min_xy, 1e-3)
+    target_w = width * (1.0 - 2 * margin)
+    target_h = height * (1.0 - 2 * margin)
+    scale = float(min(target_w / span[0], target_h / span[1]))
+    center = 0.5 * (min_xy + max_xy)
+    canvas_c = np.array([width * 0.52, height * 0.42], dtype=np.float32)
+    return {"scale": scale, "center": center.astype(np.float32), "canvas_c": canvas_c}
+
+
+def apply_camera(pose: np.ndarray, camera: dict) -> np.ndarray:
+    """Apply a fixed camera dict to one frame or a sequence."""
+    out = pose.astype(np.float32).copy()
+    out[..., 0] = (out[..., 0] - camera["center"][0]) * camera["scale"] + camera["canvas_c"][0]
+    out[..., 1] = (out[..., 1] - camera["center"][1]) * camera["scale"] + camera["canvas_c"][1]
+    return out
+
+
+def _fit_pose_to_canvas(pose: np.ndarray, width: int, height: int, margin: float = 0.10) -> np.ndarray:
+    """Center and scale one pose frame (prefer camera_from_sequence for video)."""
+    cam = camera_from_sequence(pose[None] if pose.ndim == 2 else pose, width, height, margin)
+    return apply_camera(pose, cam)
 
 
 def find_openpose_json_dir(root: Path, sentence_name: str) -> Path | None:

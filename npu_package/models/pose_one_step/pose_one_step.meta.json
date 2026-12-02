@@ -1,0 +1,6 @@
+{
+  "tok_len": 48,
+  "hist": 16,
+  "pose_dim": 274,
+  "d_model": 256
+}

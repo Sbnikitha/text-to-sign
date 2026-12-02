@@ -1,0 +1,13 @@
+{
+  "in_ch": 6,
+  "image_size": 256,
+  "inputs": [
+    "pose_ref"
+  ],
+  "shape": [
+    1,
+    6,
+    256,
+    256
+  ]
+}

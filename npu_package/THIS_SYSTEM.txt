@@ -1,0 +1,13 @@
+DONE ON THIS SYSTEM
+===================
+Machine: Windows research PC (no Mobilint NPU / no qbcompiler Docker run yet)
+
+1. Exported ONNX for each LipSign neural model
+2. Wrote Lab2-style package: compile_mxq.py (qubee), evaluate_npu.py (maccel),
+   calibration samples, wheels copied from Lab2 DL
+3. Documented the exact Lab2 lab-PC steps in README_LAB_STEPS.txt
+
+NOT DONE ON THIS SYSTEM (do on lab PC)
+======================================
+- Docker + qubee compile → .mxq
+- maccel evaluate on real NPU → latency / error report for professor

@@ -39,7 +39,8 @@ class MultiHeadAttention(nn.Module):
         if key_padding_mask is not None:
             scores = scores.masked_fill(key_padding_mask[:, None, None, :], float("-inf"))
         weights = torch.softmax(scores, dim=-1)
-        weights = torch.nan_to_num(weights, nan=0.0)
+        # Avoid nan_to_num here: it exports IsInf/IsNaN/Where/Equal that Qubee rejects.
+        # Causal masks use large finite negatives (see causal_mask) so softmax stays finite.
         weights = self.dropout(weights)
         mixed = torch.matmul(weights, v)
         mixed = mixed.transpose(1, 2).contiguous().view(batch, t_q, self.nhead * self.head_dim)
@@ -99,9 +100,9 @@ class DecoderBlock(nn.Module):
         return x
 
 
-def causal_mask(size, device):
-    # (1, 1, T, T) additive mask: future = -inf
+def causal_mask(size, device, fill: float = -1e4):
+    # (1, 1, T, T) additive mask: future = large negative (finite for NPU/ONNX)
     mask = torch.triu(torch.ones(size, size, device=device), diagonal=1).bool()
     additive = torch.zeros(size, size, device=device)
-    additive = additive.masked_fill(mask, float("-inf"))
+    additive = additive.masked_fill(mask, float(fill))
     return additive.unsqueeze(0).unsqueeze(0)

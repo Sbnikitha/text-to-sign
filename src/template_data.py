@@ -1,4 +1,4 @@
-"""Build the 320 controlled English-to-gloss training pairs."""
+"""Build controlled English-to-gloss training pairs (canonical + paraphrases)."""
 
 import csv
 from pathlib import Path
@@ -18,35 +18,68 @@ from src.text_rules import (
 def all_pairs():
     """Yield each approved sentence, its gloss, and its template name."""
     for place in PLACES:
-        text = f"Where is the {place}?"
-        yield _pair(text, "where_place")
+        for text in (
+            f"Where is the {place}?",
+            f"Where's the {place}?",
+            f"Where is {place}?",
+        ):
+            yield _pair(text, "where_place")
 
-    yield _pair("Can you repeat that?", "repeat")
+    for text in (
+        "Can you repeat that?",
+        "Please repeat that.",
+        "Could you repeat that?",
+        "Can you say that again?",
+        "Please say that again.",
+    ):
+        yield _pair(text, "repeat")
 
     for item in NEED_ITEMS:
-        text = f"I need {item}."
-        yield _pair(text, "need")
+        texts = [
+            f"I need {item}.",
+            f"I need a {item}.",
+            f"I need some {item}.",
+            f"I need the {item}.",
+        ]
+        if item[0] in "aeiou":
+            texts.append(f"I need an {item}.")
+        for text in texts:
+            yield _pair(text, "need")
 
     for noun in DUE_NOUNS:
         for day in DAYS:
-            text = f"The {noun} is due {day.capitalize()}."
-            yield _pair(text, "due")
+            for text in (
+                f"The {noun} is due {day.capitalize()}.",
+                f"{noun.capitalize()} is due {day.capitalize()}.",
+            ):
+                yield _pair(text, "due")
 
     for verb in CANNOT_VERBS:
-        text = f"I cannot {verb}."
-        yield _pair(text, "cannot")
+        for text in (
+            f"I cannot {verb}.",
+            f"I can't {verb}.",
+            f"I can not {verb}.",
+        ):
+            yield _pair(text, "cannot")
 
     for noun in ATTRIBUTE_NOUNS:
         for adjective in ATTRIBUTE_ADJECTIVES:
-            text = f"The {noun} is {adjective}."
-            yield _pair(text, "attribute")
+            for text in (
+                f"The {noun} is {adjective}.",
+                f"{noun.capitalize()} is {adjective}.",
+            ):
+                yield _pair(text, "attribute")
 
 
 def write_pairs(path):
     """Write the controlled pairs to CSV and return the row count."""
     destination = Path(path)
     destination.parent.mkdir(parents=True, exist_ok=True)
-    rows = list(all_pairs())
+    # Deduplicate identical text rows while keeping first template tag.
+    seen = {}
+    for row in all_pairs():
+        seen.setdefault(row["text"], row)
+    rows = list(seen.values())
     with destination.open("w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=["text", "gloss", "template"])
         writer.writeheader()
